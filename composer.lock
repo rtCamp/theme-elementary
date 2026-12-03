@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "ec9298ca419a7a897388d4b393f78685",
+    "content-hash": "99847adb0a6b29d7fb7cc044b7721c77",
     "packages": [
         {
             "name": "rtcamp/wp-primitives",
@@ -1700,21 +1700,21 @@
         },
         {
             "name": "rtcamp/wp-phpstan",
-            "version": "v1.0.1",
+            "version": "v2.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/rtCamp/wp-phpstan.git",
-                "reference": "3252dfb4264f3de4a574201ee7f6ec3c0ad2bc26"
+                "reference": "6a704dc96716b803e86a39d163b9b42e347c212d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/rtCamp/wp-phpstan/zipball/3252dfb4264f3de4a574201ee7f6ec3c0ad2bc26",
-                "reference": "3252dfb4264f3de4a574201ee7f6ec3c0ad2bc26",
+                "url": "https://api.github.com/repos/rtCamp/wp-phpstan/zipball/6a704dc96716b803e86a39d163b9b42e347c212d",
+                "reference": "6a704dc96716b803e86a39d163b9b42e347c212d",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.2",
-                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan": "^2.3",
                 "szepeviktor/phpstan-wordpress": "^2.0"
             },
             "require-dev": {
@@ -1743,7 +1743,7 @@
                 "issues": "https://github.com/rtCamp/wp-tooling/issues",
                 "source": "https://github.com/rtCamp/wp-tooling/tree/main/composer-packages/phpstan"
             },
-            "time": "2026-10-01T18:10:21+00:00"
+            "time": "2026-12-02T11:51:32+00:00"
         },
         {
             "name": "sebastian/cli-parser",
