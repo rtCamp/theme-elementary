@@ -37,7 +37,7 @@ class AssetsHmrTest extends TestCase {
 		parent::set_up();
 
 		// Unique per test (parallel-safe); start with no file so defaults apply.
-		$this->env_file = tempnam( sys_get_temp_dir(), 'elementary-hmr-env-' );
+		$this->env_file = tempnam( sys_get_temp_dir(), 'elementary-hmr-env-' ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_tempnam -- Temp file under sys_get_temp_dir().
 		$this->clear_env();
 	}
 
@@ -55,7 +55,7 @@ class AssetsHmrTest extends TestCase {
 	 */
 	private function clear_env(): void {
 		if ( file_exists( $this->env_file ) ) {
-			unlink( $this->env_file );
+			wp_delete_file( $this->env_file );
 		}
 	}
 
@@ -66,7 +66,7 @@ class AssetsHmrTest extends TestCase {
 	 * @param string $value Value.
 	 */
 	private function write_env( string $key, string $value ): void {
-		file_put_contents( $this->env_file, "{$key}={$value}\n" );
+		file_put_contents( $this->env_file, "{$key}={$value}\n" ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Test fixture.
 	}
 
 	/**

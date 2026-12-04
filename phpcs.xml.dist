@@ -21,6 +21,8 @@
 	<!-- Show sniff codes in all reports -->
 	<arg value="s"/>
 
+	<arg name="severity" value="1"/>
+
 	<!-- Check all files in this directory and the directories below it. -->
 	<file>.</file>
 
@@ -115,31 +117,6 @@
 	     from the inline-comment end-char rule. -->
 	<rule ref="Squiz.Commenting.InlineComment.InvalidEndChar">
 		<exclude-pattern>inc/Main.php</exclude-pattern>
-	</rule>
-
-	<rule ref="WordPress-VIP-Go">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-
-	<!--
-		rtCampWP bundles the VIP sniffs itself, so the exclusion above (which only
-		applies to this ruleset's own WordPress-VIP-Go reference) no longer reaches
-		them. Tests legitimately write temp fixtures; the VIP filesystem restrictions
-		target production runtime code.
-	-->
-	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-
-	<!-- Tests read local fixture files; the caching advice is about remote URLs. -->
-	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-
-	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
-		<exclude-pattern>tests/*</exclude-pattern>
-		<!-- Component partials are always require'd inside ComponentLoader::render(), so variables are method-scoped at runtime. -->
-			<exclude-pattern>src/components/*</exclude-pattern>
 	</rule>
 
 	<!--
