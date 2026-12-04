@@ -22,12 +22,12 @@ declare( strict_types = 1 );
 
 use rtCamp\Theme\Elementary\Helpers\Util;
 
-$title       = $args['title'] ?? '';
+$card_title  = $args['title'] ?? '';
 $description = $args['description'] ?? '';
 $image_url   = $args['image_url'] ?? '';
 $url         = $args['url'] ?? '';
 
-if ( empty( $title ) ) {
+if ( empty( $card_title ) ) {
 	return;
 }
 
@@ -35,12 +35,12 @@ if ( empty( $title ) ) {
 <div class="elementary-card">
 	<?php if ( ! empty( $image_url ) ) : ?>
 		<div class="elementary-card__image">
-			<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $title ); ?>" />
+			<img src="<?php echo esc_url( $image_url ); ?>" alt="<?php echo esc_attr( $card_title ); ?>" />
 		</div>
 	<?php endif; ?>
 
 	<div class="elementary-card__content">
-		<h3 class="elementary-card__title"><?php echo esc_html( $title ); ?></h3>
+		<h3 class="elementary-card__title"><?php echo esc_html( $card_title ); ?></h3>
 
 		<?php if ( ! empty( $description ) ) : ?>
 			<p class="elementary-card__description"><?php echo esc_html( $description ); ?></p>
@@ -52,7 +52,7 @@ if ( empty( $title ) ) {
 				Util::component(
 					'Button',
 					[
-						'label' => $title,
+						'label' => $card_title,
 						'url'   => $url,
 						'class' => 'elementary-card__button',
 					],
