@@ -6,6 +6,14 @@ All notable changes to this project are documented in this file. The format is b
 
 ## Unreleased
 
+## [2.0.2](https://github.com/rtCamp/theme-elementary/compare/v2.0.1...v2.0.2) (2026-12-06)
+
+
+### Changed
+
+* **deps-dev:** Bump cross-spawn from 7.0.6 to 7.1.2 ([#869](https://github.com/rtCamp/theme-elementary/issues/869)) ([8b115ab](https://github.com/rtCamp/theme-elementary/commit/8b115ab96012077b0b58790adbef6d0d9ad5a722))
+* **deps-dev:** Bump terser from 5.51.2 to 5.51.4 ([#870](https://github.com/rtCamp/theme-elementary/issues/870)) ([d2ca825](https://github.com/rtCamp/theme-elementary/commit/d2ca825ef29582cb50ce79928a23c7c5b8a3cec0))
+
 ## [2.0.1](https://github.com/rtCamp/theme-elementary/compare/v2.0.0...v2.0.1) (2026-11-11)
 
 
