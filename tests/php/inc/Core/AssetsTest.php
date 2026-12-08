@@ -46,7 +46,7 @@ class AssetsTest extends TestCase {
 	public function tear_down(): void {
 		foreach ( $this->fixture_files as $file ) {
 			if ( file_exists( $file ) ) {
-				unlink( $file );
+				wp_delete_file( $file );
 			}
 		}
 		$this->fixture_files = [];
@@ -122,7 +122,7 @@ class AssetsTest extends TestCase {
 			wp_mkdir_p( $dir );
 		}
 
-		file_put_contents( $file, '/* test fixture */' );
+		file_put_contents( $file, '/* test fixture */' ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Test fixture.
 		$this->fixture_files[] = $file;
 	}
 }
