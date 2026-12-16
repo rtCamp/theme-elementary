@@ -1,0 +1,20 @@
+[
+	{ "class": "elementary-theme-agenda", "trigger": "elementary-theme-agenda", "matches": true },
+	{ "class": "elementary-theme-agenda__session", "trigger": "elementary-theme-agenda", "matches": true },
+	{ "class": "elementary-theme-agenda--dark", "trigger": "elementary-theme-agenda", "matches": true },
+	{ "class": "elementary-theme-agenda__session--live", "trigger": "elementary-theme-agenda", "matches": true },
+	{ "class": "elementary-theme-agendas", "trigger": "elementary-theme-agenda", "matches": false },
+	{ "class": "elementary-theme-agenda-list", "trigger": "elementary-theme-agenda", "matches": false },
+	{ "class": "elementary-theme-agend", "trigger": "elementary-theme-agenda", "matches": false },
+	{ "class": "x-elementary-theme-agenda", "trigger": "elementary-theme-agenda", "matches": false },
+	{ "class": "is-style-card", "trigger": "is-style-card*", "matches": true },
+	{ "class": "is-style-card-image", "trigger": "is-style-card*", "matches": true },
+	{ "class": "is-style-cards", "trigger": "is-style-card*", "matches": true },
+	{ "class": "is-style-car", "trigger": "is-style-card*", "matches": false },
+	{ "class": "is-style-callout", "trigger": "is-style-card*", "matches": false },
+	{ "class": "is-style-card-image", "trigger": "is-style-card", "matches": false },
+	{ "class": "is-style-card__media", "trigger": "is-style-card", "matches": true },
+	{ "class": "Is-Style-Card", "trigger": "is-style-card", "matches": false },
+	{ "class": "", "trigger": "is-style-card", "matches": false },
+	{ "class": "", "trigger": "is-style-card*", "matches": false }
+]

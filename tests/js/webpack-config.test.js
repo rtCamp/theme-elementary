@@ -204,3 +204,21 @@ describe('toPort', () => {
 		expect(toPort(value, 3001)).toBe(3001);
 	});
 });
+
+describe('conditional styles manifest', () => {
+	it('is written by the styles compiler with the pattern trigger prefix', () => {
+		const configs = require('../../webpack.config');
+		const plugins = configs
+			.flatMap((config) => config.plugins || [])
+			.filter(
+				(plugin) =>
+					plugin.constructor.name === 'ConditionalStylesPlugin'
+			);
+
+		expect(plugins).toHaveLength(1);
+		expect(plugins[0].patternPrefix).toBe('elementary-theme-');
+		expect(plugins[0].srcDir).toBe(
+			path.resolve(process.cwd(), 'src', 'css', 'frontend')
+		);
+	});
+});

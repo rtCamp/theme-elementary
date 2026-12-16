@@ -11,6 +11,11 @@ const rtlcss = require('rtlcss');
 const { optimize: svgoOptimize } = require('svgo');
 
 /**
+ * Internal dependencies
+ */
+const { ConditionalStylesPlugin } = require('./bin/conditional-styles');
+
+/**
  * Tailwind (opt-in). The theme.json token plugin is wired only when the entry
  * file exists; the build skips it otherwise. Runtime enqueue is gated separately
  * on ELEMENTARY_THEME_ENABLE_TAILWIND (see functions.php / Assets.php).
@@ -138,6 +143,14 @@ const FRONTEND_AND_ADMIN_DIRS = ['frontend', 'admin'];
 const EDITOR_DIRS = ['editor'];
 const MODULES_DIR = 'modules';
 const COMPONENTS_DIR = rootPath('src', 'components');
+
+/**
+ * Class prefix of pattern style triggers: `src/css/frontend/patterns/hero.scss`
+ * loads on `elementary-theme-hero`. `npm run init` renames it with the theme.
+ *
+ * @type {string}
+ */
+const PATTERN_TRIGGER_PREFIX = 'elementary-theme-';
 const STYLE_ONLY_IGNORED_PLUGINS = [
 	'DependencyExtractionWebpackPlugin',
 	'RtlCssPlugin',
@@ -617,6 +630,11 @@ const styles = {
 			? [new GenerateTailwindThemePlugin()]
 			: []),
 		new CssAssetRtlPlugin(),
+		new ConditionalStylesPlugin({
+			srcDir: rootPath('src', 'css', 'frontend'),
+			buildDir: ASSETS_BUILD_DIR,
+			patternPrefix: PATTERN_TRIGGER_PREFIX,
+		}),
 	],
 };
 
