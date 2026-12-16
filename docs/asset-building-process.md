@@ -24,6 +24,7 @@ Our asset pipeline is managed by **Webpack**. The build process involves the fol
 ### Directory Structure
 
 - **src/css/{frontend,admin,editor}**: Contains CSS/SCSS files, organized by context.
+- **src/css/frontend/blocks/<namespace>/<block>**: Per-block stylesheets, loaded only where the block renders; see [Block stylesheets](#block-stylesheets).
 - **src/js/{frontend,admin,editor}**: Contains JavaScript files, organized by context.
 - **src/js/frontend/modules**: Contains Interactivity API module scripts.
 - **src/components**: Contains component assets, built into `assets/build/js/components/` and `assets/build/css/components/`.
@@ -83,6 +84,28 @@ By naming files with the underscore, we make sure they are excluded from the Web
 A component's asset filename matches its directory, for example `src/components/card/card.js` and `card.scss`. Its PHP render file stays in `src/components/card/card.php`. The theme component loader connects rendering and assets; see [Included features](features.md#supplied-examples).
 
 Custom blocks have their own build and registration. Keep their metadata and sources under `src/blocks/`, and point PHP registration at the corresponding `assets/build/blocks/` output. The starter does not require a custom block to render its standard block-theme templates.
+
+## Block stylesheets
+
+Styles for one block go in a folder named after the block, not in the global `styles.scss`:
+
+```
+src/css/frontend/blocks/
+└── <namespace>/<block>/      # e.g. core/navigation, core/group, acme/card
+    ├── index.scss            # the block's stylesheet
+    └── _<partial>.scss       # optional partials, pulled in by index.scss with @use
+```
+
+`index.scss` builds to `assets/build/css/frontend/blocks/<namespace>/<block>/index.css`. On `init`, `Assets::register_block_styles()` finds every built `index.css`, registers it as `elementary-theme-<namespace>-<block>`, and attaches it to the block with [`wp_enqueue_block_style()`](https://developer.wordpress.org/reference/functions/wp_enqueue_block_style/). WordPress then:
+
+- loads it only on pages that render the block (block themes load block assets on demand),
+- loads it in the editor canvas, so the editor matches the front end,
+- prints small sheets inline instead of as a separate request,
+- serves the `-rtl.css` file on right-to-left sites.
+
+Adding a block stylesheet needs no PHP: create the folder and its `index.scss`, then rebuild. It works for blocks from plugins too, since the match is on the block name at render time. Folder names must be valid block name parts: lowercase letters, digits and dashes.
+
+The starter ships one: `blocks/core/navigation/index.scss`, which keeps the handle `elementary-theme-core-navigation` it had before. Keep rules that every page needs, and rules shared by several blocks, in `styles.scss`.
 
 ## Styles and Tailwind
 

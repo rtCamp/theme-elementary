@@ -132,6 +132,20 @@ describe('readAllFileEntries', () => {
 		});
 	});
 
+	it('builds each block style folder index to the path PHP reads, without its partials', () => {
+		const index = touch(
+			tmpDir,
+			'frontend/blocks/core/navigation/index.scss'
+		);
+		touch(tmpDir, 'frontend/blocks/core/navigation/_menu.scss');
+
+		// Assets::register_block_styles() reads
+		// assets/build/css/frontend/blocks/<namespace>/<block>/index.css.
+		expect(readAllFileEntries(tmpDir)).toEqual({
+			'frontend/blocks/core/navigation/index': index,
+		});
+	});
+
 	it('scans the directory itself when no context directory exists', () => {
 		const file = touch(tmpDir, 'nested/thing.js');
 
