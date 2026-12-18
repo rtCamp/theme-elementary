@@ -27,7 +27,7 @@ if ( false !== getenv( 'WP_TESTS_DIR' ) ) {
 	$_test_root = '/tmp/wordpress-tests-lib';
 }
 
-require_once $_test_root . '/includes/functions.php';
+require_once $_test_root . '/includes/functions.php'; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- WordPress test library path, resolved above.
 
 /**
  * Registers theme.
@@ -63,4 +63,4 @@ function _register_theme(): void {
 tests_add_filter( 'muplugins_loaded', '_register_theme' );
 
 // Start up the WP testing environment.
-require $_test_root . '/includes/bootstrap.php';
+require $_test_root . '/includes/bootstrap.php'; // phpcs:ignore WordPressVIPMinimum.Files.IncludingFile.UsingVariable -- WordPress test library path, resolved above.

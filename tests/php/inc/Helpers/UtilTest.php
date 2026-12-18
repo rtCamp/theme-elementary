@@ -49,9 +49,9 @@ class UtilTest extends TestCase {
 	public function tear_down(): void {
 		foreach ( array_reverse( $this->created ) as $path ) {
 			if ( is_file( $path ) ) {
-				unlink( $path );
+				wp_delete_file( $path );
 			} elseif ( is_dir( $path ) ) {
-				rmdir( $path );
+				rmdir( $path ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.directory_rmdir -- Test fixture.
 			}
 		}
 		$this->created = [];
@@ -162,7 +162,7 @@ class UtilTest extends TestCase {
 		}
 
 		$file = $dir . '/' . $filename;
-		file_put_contents( $file, $contents ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test fixture.
+		file_put_contents( $file, $contents ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Test fixture.
 		$this->created[] = $file;
 	}
 }
