@@ -52,4 +52,22 @@ class LoggerTest extends TestCase {
 		$this->assertSame( $from_container, Util::logger() );
 		$this->assertSame( Util::logger(), Util::logger() );
 	}
+
+	/**
+	 * The theme logger writes with the `elementary_theme` prefix that init renames.
+	 */
+	public function test_logger_writes_the_theme_prefix(): void {
+		$file     = wp_tempnam( 'elementary-logger' );
+		$original = (string) ini_get( 'error_log' );
+
+		// phpcs:ignore WordPress.PHP.IniSet.Risky -- Capture this test's logger output; restored below.
+		ini_set( 'error_log', $file );
+		Util::logger()->info( 'prefix-check' );
+		// phpcs:ignore WordPress.PHP.IniSet.Risky -- Restore the original destination.
+		ini_set( 'error_log', $original );
+
+		// phpcs:ignore WordPressVIPMinimum.Performance.FetchingRemoteData.FileGetContentsUnknown -- Reads a local temp file.
+		$this->assertStringContainsString( '[INFO] [elementary_theme] prefix-check', (string) file_get_contents( $file ) );
+		wp_delete_file( $file );
+	}
 }
