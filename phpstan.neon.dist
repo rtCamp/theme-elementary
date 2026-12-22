@@ -1,32 +1,17 @@
 # https://phpstan.org/config-reference
 #
 # The shared baseline loads szepeviktor/phpstan-wordpress exactly once, so
-# composer.json tells extension-installer to ignore it. `level` below overrides
-# the baseline's 5.
+# composer.json tells extension-installer to ignore it.
 includes:
 	- vendor/rtcamp/wp-phpstan/phpstan.neon.dist
 	- phpstan-baseline.neon
 parameters:
-	# Rules
-	treatPhpDocTypesAsCertain: false
-	inferPrivatePropertyTypeFromConstructor: true
-	checkExplicitMixedMissingReturn: true
-	checkFunctionNameCase: true
-	checkInternalClassCaseSensitivity: true
-	checkTooWideReturnTypesInProtectedAndPublicMethods: true
-	polluteScopeWithAlwaysIterableForeach: false
-	polluteScopeWithLoopInitialAssignments: false
-	reportAlwaysTrueInLastCondition: true
-	reportStaticMethodSignatures: true
-	reportWrongPhpDocTypeInVarTag: true
-
 	dynamicConstantNames:
 		- ELEMENTARY_THEME_DISABLE_BROWSER_SYNC
 		- ELEMENTARY_THEME_ENABLE_TAILWIND
 
 	bootstrapFiles:
 		- phpstan-bootstrap.php
-	# Configuration
 	level: 8
 	phpVersion:
 		min: 80200

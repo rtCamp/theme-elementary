@@ -28,6 +28,9 @@ module.exports = {
 	modulePathIgnorePatterns: [
 		// Add more specific patterns here if needed.
 	],
+	// css-what 8 (svgo > css-select) is ESM-only, and Jest only runs
+	// require(esm) under --experimental-vm-modules, so babel-jest compiles it.
+	transformIgnorePatterns: ['/node_modules/(?!css-what/)'],
 	coverageReporters: ['lcov'],
 	coverageDirectory: '<rootDir>/tests/logs',
 	reporters: [['jest-silent-reporter', { useDots: true }], 'github-actions'],

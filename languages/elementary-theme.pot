@@ -2,36 +2,37 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-22T09:12:21+00:00\n"
 "Project-Id-Version: Elementary Theme 2.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/theme-elementary\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-20T17:56:04+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: elementary-theme\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css
+#: style.css:4
 msgid "Elementary Theme"
 msgstr ""
 
 #. Theme URI of the theme
 #. Author URI of the theme
-#: style.css
+#: style.css:5
+#: style.css:11
 msgid "https://rtcamp.com/"
 msgstr ""
 
 #. Description of the theme
-#: style.css
-msgid "A modern starter theme for developing Full Site Editing (FSE) block-based WordPress themes with comprehensive developer tools and best practices."
+#: style.css:6
+msgid "Elementary Theme block theme, built on rtCamp theme-elementary."
 msgstr ""
 
 #. Author of the theme
-#: style.css
+#: style.css:10
 msgid "rtCamp"
 msgstr ""
 
@@ -89,12 +90,12 @@ msgstr ""
 msgid "Enables the [elementary_author_bio] shortcode, which renders an author biography block on posts and pages."
 msgstr ""
 
-#: patterns/footer.php
+#: patterns/footer.php:3
 msgctxt "Pattern title"
 msgid "Footer"
 msgstr ""
 
-#: patterns/footer.php
+#: patterns/footer.php:5
 msgctxt "Pattern description"
 msgid "Footer pattern."
 msgstr ""
@@ -109,12 +110,12 @@ msgstr ""
 msgid "https://wordpress.org/"
 msgstr ""
 
-#: patterns/hidden-404.php
+#: patterns/hidden-404.php:3
 msgctxt "Pattern title"
 msgid "404 content"
 msgstr ""
 
-#: patterns/hidden-404.php
+#: patterns/hidden-404.php:5
 msgctxt "Pattern description"
 msgid "404 pattern content."
 msgstr ""
@@ -132,12 +133,12 @@ msgstr ""
 msgid "Search"
 msgstr ""
 
-#: patterns/media-text-interactive.php
+#: patterns/media-text-interactive.php:3
 msgctxt "Pattern title"
 msgid "Media Text Interactive"
 msgstr ""
 
-#: patterns/media-text-interactive.php
+#: patterns/media-text-interactive.php:5
 msgctxt "Pattern description"
 msgid "Media Text Interactive pattern content."
 msgstr ""
@@ -154,12 +155,12 @@ msgstr ""
 msgid "Play"
 msgstr ""
 
-#: patterns/page-creation-pattern.php
+#: patterns/page-creation-pattern.php:3
 msgctxt "Pattern title"
 msgid "Page Creation Pattern"
 msgstr ""
 
-#: patterns/page-creation-pattern.php
+#: patterns/page-creation-pattern.php:5
 msgctxt "Pattern description"
 msgid "A page creation pattern"
 msgstr ""

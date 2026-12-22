@@ -1,7 +1,7 @@
 {
 	"name": "elementary-theme",
 	"version": "2.0.1",
-	"description": "A starter theme that facilitates a quick head start for developing new block-based themes along with a bunch of developer-friendly features.",
+	"description": "Elementary Theme block theme, built on rtCamp theme-elementary.",
 	"author": "rtCamp",
 	"license": "GPL-2.0-or-later",
 	"keywords": [
@@ -24,36 +24,36 @@
 		"@wordpress/interactivity": "8.0.0"
 	},
 	"devDependencies": {
-		"@babel/core": "7.29.7",
+		"@babel/core": "7.29.13",
 		"@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
 		"@rtcamp/eslint-config": "^1.2.0",
-		"@rtcamp/stylelint-config": "^1.1.0",
+		"@rtcamp/stylelint-config": "^2.0.0",
 		"@rtcamp/wp-tooling": "^2.0.0",
 		"@wordpress/babel-preset-default": "10.0.0",
 		"@wordpress/browserslist-config": "7.0.0",
-		"@wordpress/env": "12.1.0",
+		"@wordpress/env": "12.3.0",
 		"@wordpress/eslint-plugin": "27.0.0",
-		"@wordpress/scripts": "37.0.0",
+		"@wordpress/scripts": "37.3.0",
 		"browser-sync": "3.0.4",
 		"browser-sync-webpack-plugin": "2.4.0",
-		"browserslist": "4.29.5",
+		"browserslist": "4.29.6",
 		"copy-webpack-plugin": "14.0.0",
 		"css-minimizer-webpack-plugin": "8.0.0",
-		"dotenv": "18.0.9",
-		"eslint": "10.14.0",
+		"dotenv": "18.0.10",
+		"eslint": "10.17.0",
 		"eslint-import-resolver-typescript": "4.4.5",
-		"eslint-plugin-jest": "29.17.0",
+		"eslint-plugin-jest": "29.17.5",
 		"eslint-plugin-react-hooks": "7.1.1",
 		"globals": "17.14.0",
 		"jest": "30.5.2",
 		"jest-environment-jsdom": "30.5.2",
 		"jest-silent-reporter": "0.6.0",
-		"lint-staged": "17.6.0",
+		"lint-staged": "17.6.2",
 		"npm-run-all": "4.1.5",
-		"rtlcss": "4.3.0",
+		"rtlcss": "4.4.0",
 		"svgo": "4.1.0",
-		"webpack": "5.112.2",
-		"webpack-dev-server": "6.0.0",
+		"webpack": "5.113.0",
+		"webpack-dev-server": "6.2.1",
 		"webpack-remove-empty-scripts": "1.1.1"
 	},
 	"scripts": {
@@ -82,31 +82,37 @@
 		"prepot": "npm run build:prod",
 		"pot": "wp-env run cli --env-cwd=/var/www/html/wp-content/themes/${PWD##*/} composer run pot",
 		"prepare": "npm run sync-ai",
-		"pretest:php": "wp-env start --config=.wp-env.tests.json && wp-env run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/${PWD##*/} composer install --no-interaction --no-scripts",
+		"pretest:php": "(wp-env run --config=.wp-env.tests.json cli wp core is-installed >/dev/null 2>&1 || wp-env start --config=.wp-env.tests.json) && ([ vendor/autoload.php -nt composer.lock ] && [ -x vendor/bin/phpunit ] || wp-env run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/${PWD##*/} -- sh -c 'composer install --no-interaction --no-scripts && touch vendor/autoload.php')",
 		"start": "npm-run-all --parallel start:assets start:blocks",
 		"start:assets": "wp-scripts start  --experimental-modules --config webpack.config.js",
 		"start:blocks": "wp-scripts start --hot --experimental-modules --config ./webpack.blocks.config.js --webpack-src-dir=./src/blocks/ --output-path=./assets/build/blocks/",
 		"test": "npm-run-all --parallel test:js test:php",
 		"test:js": "wp-scripts test-unit-jest --config=tests/js/jest.config.js --passWithNoTests",
 		"test:js:watch": "npm run test:js -- --watch",
-		"test:php": "wp-env run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/${PWD##*/} composer exec 'phpunit --do-not-cache-result --verbose'",
+		"test:php": "wp-env run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/${PWD##*/} vendor/bin/phpunit --do-not-cache-result --verbose",
 		"wp-env": "wp-env"
 	},
 	"overrides": {
 		"express": {
 			"qs": "6.16.2"
 		},
-		"markdownlint-cli": {
-			"js-yaml": "5.4.1",
-			"smol-toml": "1.9.1"
-		},
 		"copy-webpack-plugin": {
 			"serialize-javascript": "7.1.4"
 		},
 		"@wordpress/scripts": {
-			"adm-zip": "0.6.1"
+			"adm-zip": "0.6.1",
+			"markdownlint-cli@<0.50.1": "~0.50.1"
 		},
-		"webpack-dev-server": "$webpack-dev-server"
+		"webpack-dev-server": "$webpack-dev-server",
+		"@wordpress/env": {
+			"rimraf@<6.1.4": "~6.1.4"
+		},
+		"css-what@<8.1.0": "~8.1.0",
+		"glob@>=13.0.0 <14.0.6": "~14.0.6",
+		"test-exclude@<8.0.0": {
+			".": "~8.0.0",
+			"minimatch@<11.0.8": "~11.0.13"
+		}
 	},
 	"private": true
 }
