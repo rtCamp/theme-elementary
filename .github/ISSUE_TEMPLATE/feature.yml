@@ -4,16 +4,6 @@ type: Feature
 labels:
   - "Type: Feature"
 body:
-  - type: markdown
-    attributes:
-      value: >-
-        Only the first field is required. This repository is public, so leave
-        out secrets, client names and private URLs.
-        Framework changes go to
-        [wp-primitives](https://github.com/rtCamp/wp-primitives/issues), init
-        and scaffolds to [wp-tooling](https://github.com/rtCamp/wp-tooling/issues),
-        and CI jobs to
-        [wp-shared-workflows](https://github.com/rtCamp/wp-shared-workflows/issues).
   - type: textarea
     id: problem
     attributes:

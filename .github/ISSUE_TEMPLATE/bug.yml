@@ -7,31 +7,28 @@ body:
   - type: markdown
     attributes:
       value: >-
-        Only the first field is required. This repository is public, so leave
-        out secrets, client names and private URLs.
-        Framework bugs go to
-        [wp-primitives](https://github.com/rtCamp/wp-primitives/issues), and
-        `npm run init` or `npx wp-tooling` bugs to
-        [wp-tooling](https://github.com/rtCamp/wp-tooling/issues).
+        Found a security issue? Please
+        [report it privately](https://github.com/rtCamp/theme-elementary/security/advisories/new)
+        instead.
   - type: textarea
     id: what-happened
     attributes:
       label: What happened?
-      description: What you saw and what you expected. Errors, logs and screenshots can go here.
+      description: What you saw and what you expected. Paste errors, logs or screenshots here, with passwords, keys and private details removed.
     validations:
       required: true
   - type: textarea
     id: reproduce
     attributes:
       label: How to reproduce it
-      description: Say if it happens in the starter itself or in a theme created from it.
+      description: The steps, and whether it happens in the starter itself or in a theme you created from it.
     validations:
       required: false
   - type: input
     id: versions
     attributes:
       label: Versions
-      description: The starter version or commit, and WordPress, PHP or Node, if they matter here.
-      placeholder: theme-elementary 2.0.0, WordPress 6.8, Node 22
+      description: The starter version or commit, and your WordPress, PHP and Node versions.
+      placeholder: theme-elementary 2.0.0, WordPress 7.1, PHP 8.3, Node 24
     validations:
       required: false
