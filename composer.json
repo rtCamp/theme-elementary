@@ -5,19 +5,19 @@
 	"homepage": "https://rtcamp.com/",
 	"license": "GPL-2.0-or-later",
 	"require": {
-		"php": ">=8.2",
-		"rtcamp/wp-primitives": "^2.1.0"
+		"php": "^8.2",
+		"rtcamp/wp-primitives": "^2.2.0"
 	},
 	"require-dev": {
-		"dealerdirect/phpcodesniffer-composer-installer": "1.2.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.2",
 		"php-stubs/wp-cli-stubs": "^2.12",
 		"phpstan/extension-installer": "^1.4",
-		"phpstan/phpstan-phpunit": "^2.0",
-		"phpunit/phpunit": "^9.5",
+		"phpstan/phpstan-phpunit": "^2.1",
+		"phpunit/phpunit": "^9.6",
 		"rtcamp/wp-phpcs": "^2.0",
 		"rtcamp/wp-phpstan": "^2.0",
-		"wp-phpunit/wp-phpunit": "^7.1",
-		"yoast/phpunit-polyfills": "^3.0"
+		"wp-phpunit/wp-phpunit": "^7.2",
+		"yoast/phpunit-polyfills": "^4.0"
 	},
 	"minimum-stability": "dev",
 	"prefer-stable": true,

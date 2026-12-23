@@ -36,6 +36,11 @@ updates:
       # @wordpress/babel-preset-default) is still on Babel 7.
       - dependency-name: "@babel/core"
         update-types: ["version-update:semver-major"]
+      # WordPress loads this from core at runtime, so it stays on the version the
+      # minimum supported WordPress (6.9) ships. Only take patch updates, and move
+      # it when the minimum changes.
+      - dependency-name: "@wordpress/interactivity"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
 
   - package-ecosystem: composer
     directory: '/'
