@@ -53,7 +53,7 @@ class AssetsEnqueueTest extends TestCase {
 		$GLOBALS['wp_scripts']  = new WP_Scripts();
 		$GLOBALS['wp_styles']   = new WP_Styles();
 
-		$this->env_file = (string) tempnam( sys_get_temp_dir(), 'elementary-assets-env-' );
+		$this->env_file = (string) tempnam( sys_get_temp_dir(), 'elementary-assets-env-' ); // phpcs:ignore WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_tempnam -- Temp file under sys_get_temp_dir().
 	}
 
 	/**
@@ -64,13 +64,13 @@ class AssetsEnqueueTest extends TestCase {
 
 		foreach ( $this->fixture_files as $file ) {
 			if ( file_exists( $file ) ) {
-				unlink( $file );
+				wp_delete_file( $file );
 			}
 		}
 		$this->fixture_files = [];
 
 		if ( '' !== $this->env_file && file_exists( $this->env_file ) ) {
-			unlink( $this->env_file );
+			wp_delete_file( $this->env_file );
 		}
 
 		remove_all_filters( 'elementary_theme_tailwind_enabled' );
@@ -226,7 +226,7 @@ class AssetsEnqueueTest extends TestCase {
 
 			if ( ! file_exists( $file ) ) {
 				wp_mkdir_p( dirname( $file ) );
-				file_put_contents( $file, '/* test fixture */' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test fixture.
+				file_put_contents( $file, '/* test fixture */' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Test fixture.
 				$this->fixture_files[] = $file;
 			}
 		}
@@ -245,7 +245,7 @@ class AssetsEnqueueTest extends TestCase {
 	 * @return Assets Assets subclass bound to the throwaway env file.
 	 */
 	private function browser_sync_assets( string $env ): Assets {
-		file_put_contents( $this->env_file, $env ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Test fixture.
+		file_put_contents( $this->env_file, $env ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPressVIPMinimum.Functions.RestrictedFunctions.file_ops_file_put_contents -- Test fixture.
 
 		return new class( $this->env_file ) extends Assets {
 
