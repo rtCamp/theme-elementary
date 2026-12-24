@@ -24,7 +24,7 @@
 		"@wordpress/interactivity": "8.0.0"
 	},
 	"devDependencies": {
-		"@babel/core": "7.29.13",
+		"@babel/core": "7.29.21",
 		"@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
 		"@rtcamp/eslint-config": "^2.0.0",
 		"@rtcamp/stylelint-config": "^2.0.0",
