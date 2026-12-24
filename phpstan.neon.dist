@@ -24,8 +24,8 @@ parameters:
 			- tests/
 			- vendor/
 		analyseAndScan:
-			# (?) because the Lint PHP job has no node_modules, and a missing excludePath
-			# is a config error.
+			# Optional (?): the Lint PHP job has no node_modules, and a missing
+			# excludePath is a config error.
 			- node_modules/ (?)
 	scanFiles:
 		- vendor/php-stubs/wp-cli-stubs/wp-cli-stubs.php
