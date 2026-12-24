@@ -1,10 +1,7 @@
 /**
  * ESLint configuration.
  *
- * Extends the Jest entry of `@rtcamp/eslint-config` (the shared rtCamp
- * toolchain, which bundles the WordPress ESLint plugin, the import/jsdoc/prettier
- * rules and the Jest rules for test files) so this theme lints identically to
- * the plugin skeleton.
+ * Uses the Jest entry of the shared `@rtcamp/eslint-config`.
  */
 import rtCampConfig from '@rtcamp/eslint-config/jest';
 

@@ -41,7 +41,6 @@ function constants(): void {
 
 constants();
 
-// If the autoloader fails, we cannot proceed.
 require_once ELEMENTARY_THEME_PATH . '/inc/Autoloader.php';
 if ( ! class_exists( Autoloader::class ) || ! Autoloader::autoload() ) {
 	return;

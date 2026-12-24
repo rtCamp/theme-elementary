@@ -26,7 +26,7 @@ jobs:
       lint-js-files-command: npm run lint:js:files
       lint-css-files-command: npm run lint:css:files
 
-      # Optional wp-ci inputs, upstream defaults — uncomment to change.
+      # Optional wp-ci inputs at their upstream defaults. Uncomment to change.
       # skip: ''                # lint-css,lint-js,lint-php,test-js,test-php,build,build-artifact,a11y
       # run-a11y: false         # or: ${{ contains(github.event.pull_request.labels.*.name, 'Run a11y') }}
       # use-wp-env: true        # false = standalone PHPUnit, no WordPress

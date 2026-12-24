@@ -1,11 +1,10 @@
 name: PR Title Validation
 
-# Pull requests are squash-merged and the PR title becomes the commit on main. release-please
-# reads those subjects to pick the next version and write CHANGELOG.md, so the title has to be a
-# Conventional Commit: feat -> minor, fix -> patch, a "!" after the type -> major.
+# The squash-merged PR title is what release-please reads to pick the next version, so it
+# must be a Conventional Commit: feat -> minor, fix -> patch, "!" after the type -> major.
 #
-# Not a required status check: the release pull request is opened with GITHUB_TOKEN, which
-# starts no workflow runs, so this check never reports on it.
+# Not a required check: the release PR is opened with GITHUB_TOKEN, which starts no workflow
+# runs, so this check never reports on it.
 
 on:
   pull_request:

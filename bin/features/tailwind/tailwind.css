@@ -1,4 +1,4 @@
-/* Tailwind CSS entry — edit freely. WordPress preset tokens live in _tailwind-theme.css. */
+/* Tailwind CSS entry. Edit freely. WordPress preset tokens live in _tailwind-theme.css. */
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities);

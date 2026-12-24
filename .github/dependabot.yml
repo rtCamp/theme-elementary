@@ -32,8 +32,7 @@ updates:
         patterns:
           - "@wordpress/*"
     ignore:
-      # Babel 8 is a major; the WordPress build tooling (@wordpress/scripts,
-      # @wordpress/babel-preset-default) is still on Babel 7.
+      # @wordpress/scripts and @wordpress/babel-preset-default are still on Babel 7.
       - dependency-name: "@babel/core"
         update-types: ["version-update:semver-major"]
 

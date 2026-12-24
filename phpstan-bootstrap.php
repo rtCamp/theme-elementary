@@ -2,7 +2,7 @@
 /**
  * PHPStan Bootstrap file.
  *
- * This is just for the constants defined in the theme. This file is used by PHPStan to bootstrap the analysis.
+ * Defines the theme constants for analysis.
  *
  * @package rtCamp\Theme\Elementary
  */

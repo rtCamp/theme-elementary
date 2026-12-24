@@ -16,17 +16,15 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 /**
  * Class Assets
  *
- * The theme's asset loader: extends the framework AssetLoader and registers
- * the theme's own scripts and styles on the relevant hooks. Shared so the
- * component loader registers component assets through the same instance.
+ * Registers the theme's scripts and styles. Shared so components register
+ * their assets through the same instance.
  *
  * @since 1.0.0
  */
 class Assets extends AssetLoader implements Registrable, Shareable {
 
 	/**
-	 * Asset handle prefix, namespacing this theme's handles. Overrides the
-	 * framework default; read by AssetLoader::handle().
+	 * Prefix for this theme's asset handles, read by AssetLoader::handle().
 	 */
 	public const HANDLE_PREFIX = 'elementary-theme-';
 
@@ -44,15 +42,12 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Whether Tailwind CSS is enabled for this theme.
 	 *
-	 * Off by default. The scaffold's Tailwind feature flips
-	 * ELEMENTARY_THEME_ENABLE_TAILWIND to true in functions.php when enabled.
+	 * Off by default; the scaffold's Tailwind feature sets
+	 * ELEMENTARY_THEME_ENABLE_TAILWIND to true in functions.php. Read at enqueue
+	 * time so child themes and plugins that load later can still filter it.
 	 *
-	 * Resolved at enqueue time (not in the constructor) so the
-	 * elementary_theme_tailwind_enabled filter can be added by child themes or
-	 * plugins that load after this one.
-	 *
-	 * To force-enable or disable before the theme loads, define the constant in
-	 * wp-config.php or a must-use plugin:
+	 * To force it before the theme loads, define the constant in wp-config.php
+	 * or a must-use plugin:
 	 *
 	 *   define( 'ELEMENTARY_THEME_ENABLE_TAILWIND', true );
 	 *   define( 'ELEMENTARY_THEME_ENABLE_TAILWIND', false );
@@ -137,11 +132,8 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Enqueue the BrowserSync client script for local live reload.
 	 *
-	 * Only runs in the `local` environment and when not disabled via DISABLE_BS
-	 * in .env.local. The client URL is derived from the site URL and the
-	 * BrowserSync port (BS_PORT in .env.local, default 3001), or taken verbatim
-	 * from the ELEMENTARY_THEME_BROWSER_SYNC_URL constant when defined (for
-	 * custom ports or remote/proxied setups).
+	 * Local environment only. ELEMENTARY_THEME_BROWSER_SYNC_URL, when defined,
+	 * replaces the URL built from the site host and BS_PORT.
 	 *
 	 * @since 1.0.0
 	 *
@@ -168,10 +160,8 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Read the BrowserSync port from .env.local (BS_PORT), defaulting to 3001.
 	 *
-	 * Keeps the enqueued client URL in sync with the port webpack/BrowserSync
-	 * actually bind to, which is read from the same .env.local on the build side.
-	 * Falls back to the default when BS_PORT is absent or not a valid TCP port
-	 * (1–65535).
+	 * The build reads the same file, so the client URL matches the port
+	 * BrowserSync binds to.
 	 *
 	 * THIS METHOD IS INTENDED FOR LOCAL DEVELOPMENT ENVIRONMENTS ONLY.
 	 *
@@ -195,11 +185,8 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Whether HMR (BrowserSync live reload) is enabled via ENABLE_HMR in .env.local.
 	 *
-	 * Master switch for both sides: webpack only starts the BrowserSync server,
-	 * and PHP only enqueues its client, when this is on. Defaults ON when the key
-	 * is absent. Off values are `0`, `false`, `no`, and `off` (case-insensitive).
-	 * DISABLE_BS still works as a finer client-only override. Toggle it from
-	 * `npm run init` (manage mode) or by editing .env.local directly.
+	 * The build reads the same key to decide whether to start BrowserSync.
+	 * On when the key is absent.
 	 *
 	 * THIS METHOD IS INTENDED FOR LOCAL DEVELOPMENT ENVIRONMENTS ONLY.
 	 *
@@ -218,10 +205,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Whether BrowserSync is disabled via DISABLE_BS in .env.local.
 	 *
-	 * Disabling prevents PHP from enqueuing the BrowserSync client script. The
-	 * BrowserSync server still starts (webpack still runs it), but the browser
-	 * won't connect to it. Truthy values are `1`, `true`, `yes`, and `on`
-	 * (case-insensitive); anything else (or an absent key) keeps it enabled.
+	 * Only skips the client script; the BrowserSync server still runs.
 	 *
 	 * THIS METHOD IS INTENDED FOR LOCAL DEVELOPMENT ENVIRONMENTS ONLY.
 	 *
@@ -239,9 +223,6 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 
 	/**
 	 * Read a single key's value from .env.local.
-	 *
-	 * Returns the trimmed value (without surrounding single/double quotes) for
-	 * the given key, or null when the file is unreadable or the key is absent.
 	 *
 	 * THIS METHOD IS INTENDED FOR LOCAL DEVELOPMENT ENVIRONMENTS ONLY.
 	 *
@@ -273,9 +254,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Absolute path to the .env.local file read for local-dev flags.
 	 *
-	 * Isolated into its own method so tests can point the env lookup at a
-	 * throwaway temp file (via a subclass) instead of touching the developer's
-	 * real .env.local.
+	 * A separate method so tests can point it at a temp file.
 	 *
 	 * @return string Absolute path to .env.local in the theme root.
 	 */

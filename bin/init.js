@@ -3,10 +3,8 @@
 /* eslint no-console: 0 */
 
 /**
- * Theme setup; thin wrapper that delegates to the shared init engine in
- * the @rtcamp/wp-tooling package, passing this theme's bin/scaffold.config.js.
- *
- * Requires `npm install`. Invoke with `npm run init`.
+ * Theme setup: runs the @rtcamp/wp-tooling init engine with
+ * bin/scaffold.config.js. Run `npm run init` after `npm install`.
  */
 
 /**
