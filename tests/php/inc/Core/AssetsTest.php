@@ -95,7 +95,7 @@ class AssetsTest extends TestCase {
 	 */
 	public function test_register_assets_uses_prefixed_handles(): void {
 		// AssetLoader only registers a handle when its built file exists, and the
-		// PHP test job runs without a front-end build.
+		// PHP test job runs without a front-end build, so write the missing ones.
 		$this->write_build_asset( 'js/frontend/core-navigation.js' );
 		$this->write_build_asset( 'css/frontend/core-navigation.css' );
 		$this->write_build_asset( 'css/frontend/styles.css' );
@@ -108,13 +108,19 @@ class AssetsTest extends TestCase {
 	}
 
 	/**
-	 * Write a fixture file under the theme's built-assets directory.
+	 * Write a fixture file under the theme's built-assets directory, unless a
+	 * real build already put the file there. Only files written here are
+	 * tracked for removal in tear_down().
 	 *
 	 * @param string $relative Path relative to assets/build (e.g. js/frontend/core-navigation.js).
 	 */
 	private function write_build_asset( string $relative ): void {
 		$file = untrailingslashit( ELEMENTARY_THEME_PATH ) . '/assets/build/' . $relative;
 		$dir  = dirname( $file );
+
+		if ( file_exists( $file ) ) {
+			return;
+		}
 
 		if ( ! is_dir( $dir ) ) {
 			wp_mkdir_p( $dir );
