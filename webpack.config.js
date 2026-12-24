@@ -37,7 +37,7 @@ const isWatch =
 	process.argv.includes('--watch') || process.argv.includes('watch') || isHot;
 
 if (isWatch) {
-	// `quiet` hides dotenv's banner on every watch rebuild.
+	// `quiet` hides dotenv's "injected env" log line.
 	require('dotenv').config({ path: '.env.local', quiet: true });
 }
 
@@ -151,7 +151,8 @@ const BROWSER_SYNC_FILES = [
  * Scans frontend/, admin/ and editor/ recursively, or the directory itself if
  * none exist, skipping names that start with `_` or `.`. When two files map to
  * the same entry (e.g. `foo.js` and `foo.ts`) the first wins and a warning is
- * logged. Symlinked subdirectories are skipped, so use real directories.
+ * logged. A symlinked subdirectory isn't walked; it is added as an entry itself,
+ * so use real directories.
  *
  * @param {string}   dir                 Base directory to scan.
  * @param {Object}   options             Options.
@@ -229,7 +230,7 @@ const readAllFileEntries = (
 /**
  * Read component entry files from src/components/{component}/{component}.{ext}.
  *
- * Keep one entry file per component: if `card.js` and `card.ts` both exist,
+ * Keep one entry file per component: if `card.scss` and `card.sass` both exist,
  * whichever `readdirSync` returns first wins. Symlinked component folders are
  * skipped.
  *
@@ -289,8 +290,9 @@ class CleanBuildPlugin {
 	/**
 	 * Clean the full build directory once when webpack starts.
 	 *
-	 * The compilers share this plugin through `sharedConfig`; the static flag
-	 * stops watch rebuilds and sibling compilers deleting each other's output.
+	 * Every compiler except moduleScripts shares this plugin through `sharedConfig`;
+	 * the static flag stops watch rebuilds and sibling compilers deleting each
+	 * other's output.
 	 *
 	 * @param {import('webpack').Compiler} compiler Webpack compiler.
 	 */

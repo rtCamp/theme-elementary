@@ -15,10 +15,10 @@ use rtCamp\WPPrimitives\Utils\Encryptor;
 /**
  * Class Encryption
  *
- * Reads the key from ELEMENTARY_ENCRYPTION_KEY, which must be defined in
- * wp-config.php. There is no salt fallback: a salt shouldn't double as a key,
- * and rotating salts must not break encrypted data. Use it through
- * Util::encrypt() and Util::decrypt().
+ * Reads the key from ELEMENTARY_ENCRYPTION_KEY (define it in wp-config.php).
+ * Without it, encrypt() and decrypt() throw. There is no salt fallback: a salt
+ * shouldn't double as a key, and rotating salts must not break encrypted data.
+ * Use it through Util::encrypt() and Util::decrypt().
  *
  * @since 1.0.0
  */

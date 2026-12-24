@@ -3,8 +3,8 @@ name: Release (starter)
 # release-please keeps a release PR open from the Conventional Commits on main. Merging it
 # tags vX.Y.Z and publishes the GitHub release.
 #
-# The release PR is opened with GITHUB_TOKEN, so no CI runs on it and neither check can be
-# required. A GitHub App token below would give it CI runs.
+# The release PR is opened with GITHUB_TOKEN, so neither the tests nor the PR title check
+# run on it, and neither can be required. A GitHub App token below would give it CI runs.
 #
 # Releases the starter itself. Init removes this file and .github/release-starter/.
 

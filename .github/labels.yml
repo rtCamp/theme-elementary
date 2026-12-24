@@ -8,8 +8,8 @@
 # (wp-shared-workflows, wp-primitives, wp-tooling, theme-elementary and
 # plugin-elementary), apart from the wording of the BC descriptions; change them
 # in all five together. The sections after them belong to this repository.
-# release-please writes the release notes from pull request titles, so these
-# labels are for triage only.
+# release-please writes the release notes from pull request titles, so labels
+# don't affect them. The autorelease labels at the end are used by release-please.
 
 # --- Shared: type ------------------------------------------------------------
 - name: "Type: Bug"

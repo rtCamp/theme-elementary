@@ -169,8 +169,9 @@ final class Util {
 	/**
 	 * Whether a theme feature flag is enabled.
 	 *
-	 * Don't call it from constructors during Main::load(), which runs before
-	 * hooks are registered; use AbstractFeature::can_register() there.
+	 * Don't call it from a constructor during Main::load(): flags of features
+	 * loaded later aren't registered yet, so it returns false. Features should
+	 * rely on AbstractFeature::can_register().
 	 *
 	 * @param string $flag Feature-flag slug, e.g. 'author-bio'.
 	 *

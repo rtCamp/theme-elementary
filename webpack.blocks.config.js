@@ -8,7 +8,7 @@
 /**
  * External dependencies
  */
-// `quiet` hides dotenv's banner on every watch rebuild.
+// `quiet` hides dotenv's "injected env" log line.
 require('dotenv').config({ path: '.env.local', quiet: true });
 
 /**
@@ -60,8 +60,9 @@ const fixDevServer = (singleConfig) => {
 	singleConfig.devServer.port = devServerPort;
 
 	/*
-	 * Allow only localhost and WP_HOST instead of `--allowed-hosts all`, to avoid
-	 * DNS rebinding when the port is reachable on the network.
+	 * Accept WP_HOST as well as localhost (IP addresses are always accepted). This
+	 * is narrower than 'all', which would expose the port to DNS rebinding on the
+	 * network.
 	 */
 	singleConfig.devServer.allowedHosts = [
 		'localhost',

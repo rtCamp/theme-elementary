@@ -15,8 +15,9 @@ const path = require('path');
 
 // theme-elementary's own repository files. Cleanup also runs on --reinit and
 // --clean, when a project may have its own files at these paths, so they are
-// removed on first setup only (before init writes .wp-scaffold.json).
-// tests/js/starter-files.test.js keeps this list in step with .gitattributes.
+// removed on first setup only (when .wp-scaffold.json doesn't exist yet).
+// tests/js/starter-files.test.js checks that every export-ignore path in
+// .gitattributes is a cleanup target.
 const STARTER_REPO_FILES = [
 	'tests/js/starter-files.test.js',
 	'.gitattributes',

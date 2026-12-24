@@ -16,8 +16,8 @@ use rtCamp\WPPrimitives\Utils\FeatureSelectorSettingsPage;
 /**
  * Class FeaturesSettingsPage
  *
- * Feature flags page at Settings > Features. The framework renders it; this
- * class only sets the titles in the theme text domain.
+ * Feature flags page at Settings > Features, rendered by the framework. This
+ * class supplies the theme's FeatureRegistry and the page titles.
  *
  * @since 1.0.0
  */

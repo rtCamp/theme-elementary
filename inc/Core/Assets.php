@@ -132,8 +132,9 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	/**
 	 * Enqueue the BrowserSync client script for local live reload.
 	 *
-	 * Local environment only. ELEMENTARY_THEME_BROWSER_SYNC_URL, when defined,
-	 * replaces the URL built from the site host and BS_PORT.
+	 * Runs only in the local environment, with ENABLE_HMR on and DISABLE_BS off.
+	 * ELEMENTARY_THEME_BROWSER_SYNC_URL, when defined, replaces the URL built from
+	 * the site host and BS_PORT.
 	 *
 	 * @since 1.0.0
 	 *
