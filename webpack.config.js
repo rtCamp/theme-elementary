@@ -12,7 +12,8 @@ const { optimize: svgoOptimize } = require('svgo');
 
 /**
  * Tailwind is opt-in. The theme.json token plugin loads only when the entry file
- * exists; PHP enqueues the CSS only when ELEMENTARY_THEME_ENABLE_TAILWIND is true.
+ * exists. PHP decides separately whether to enqueue the CSS, from
+ * ELEMENTARY_THEME_ENABLE_TAILWIND and the elementary_theme_tailwind_enabled filter.
  */
 const tailwindEntry = path.resolve(
 	process.cwd(),
