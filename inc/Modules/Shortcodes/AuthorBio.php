@@ -18,9 +18,7 @@ use rtCamp\Theme\Elementary\Helpers\Util;
  * Registers the [elementary_author_bio] shortcode, which renders the
  * `author-bio` template part through Util::get_template().
  *
- * Gated behind the `author-bio` feature flag (Settings → Features), enabled
- * by default; toggling the flag takes effect on the next request, since
- * registration is decided once at load.
+ * Behind the `author-bio` feature flag (Settings > Features), on by default.
  *
  * @since 1.0.0
  */

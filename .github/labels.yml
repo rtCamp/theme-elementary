@@ -1,17 +1,15 @@
 # Labels for rtCamp/theme-elementary.
 #
-# Labels are repository settings, not files, so adding an entry here does not
-# create the label. A maintainer applies this list by running
+# Editing this file changes nothing on GitHub. A maintainer applies it by running
 # `gh label create <name> --color <color> --description <description> --force`
-# for each entry: missing labels are created and existing ones updated. That
-# never deletes a label, so removing an entry here does not remove it on GitHub.
+# for each entry, which creates or updates labels but never deletes one.
 #
 # The "Shared" sections are the same in all five rtCamp framework repositories
 # (wp-shared-workflows, wp-primitives, wp-tooling, theme-elementary and
 # plugin-elementary), apart from the wording of the BC descriptions; change them
 # in all five together. The sections after them belong to this repository.
-# release-please writes the release notes from pull request titles, so these
-# labels are for triage only.
+# release-please writes the release notes from pull request titles, so labels
+# don't affect them. The autorelease labels at the end are used by release-please.
 
 # --- Shared: type ------------------------------------------------------------
 - name: "Type: Bug"
@@ -113,13 +111,10 @@
   description: "PHPUnit and Jest suites"
 
 # --- This repository: legacy -------------------------------------------------
-# Legacy, keep until relabelled. These predate the shared set and are still
-# on open and closed issues and pull requests; Dependabot also applies
-# `GHA`, `NPM` and `Composer` (see .github/dependabot.yml). Remove an entry
-# only after relabelling what carries it, and delete the label on GitHub by
-# hand. The live `Dependencies` label is the same label as the shared
-# `dependencies` above (GitHub label names are case-insensitive), so it is
-# not listed twice: applying this file recolours it and keeps its name.
+# These predate the shared set and are still on issues and PRs; Dependabot
+# applies `GHA`, `NPM` and `Composer`. Remove an entry only after relabelling,
+# then delete the label on GitHub by hand. `Dependencies` is the shared
+# `dependencies` label (names are case-insensitive), so it isn't listed twice.
 - name: "[Priority] High"
   color: "F9D0C4"
   description: ""

@@ -15,9 +15,8 @@ use rtCamp\Theme\Elementary\Abstracts\AbstractThemeFeature;
 /**
  * Class MediaTextInteractive
  *
- * Gated behind the `media-text-interactive` feature flag (Settings →
- * Features), enabled by default; toggling the flag takes effect on the next
- * request, since registration is decided once at load.
+ * Behind the `media-text-interactive` feature flag (Settings > Features),
+ * on by default.
  */
 class MediaTextInteractive extends AbstractThemeFeature {
 

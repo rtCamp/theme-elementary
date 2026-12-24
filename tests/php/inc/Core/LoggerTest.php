@@ -17,11 +17,9 @@ use rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
 /**
  * Class LoggerTest
  *
- * Runs against real WordPress (wp-env), where WP_DEBUG is true, so the theme
- * logger writes. Output is captured by pointing PHP's error_log at a per-test
- * temp file (the same approach the framework LoggerTest uses), and assertions
- * match on the unique message each test logs so unrelated error_log noise from
- * the environment cannot make a test flaky.
+ * WP_DEBUG is on in wp-env, so the logger writes. Each test sends error_log to
+ * its own temp file and matches its own unique message, so other log noise
+ * can't make it flaky.
  *
  * @since 1.0.0
  */

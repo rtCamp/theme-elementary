@@ -1,7 +1,5 @@
-# Starter-only files: theme-elementary's own repository settings, which must
-# not reach a theme created from the starter. `composer create-project`
-# installs the Packagist dist archive, and export-ignore leaves these out of
-# it. For a git clone, `npm run init` removes the same files (cleanup.targets
+# Starter-only files, kept out of the Packagist archive `composer create-project`
+# installs. `npm run init` removes the same files from a git clone (cleanup.targets
 # in bin/scaffold.config.js); keep the two lists in step.
 /.gitattributes                     export-ignore
 /.github/CODEOWNERS                 export-ignore

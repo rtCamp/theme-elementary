@@ -2,9 +2,8 @@
 /**
  * Card component.
  *
- * A render-only component that outputs a card with optional image, title,
- * description, and action button. Demonstrates component composability
- * by rendering the Button component internally.
+ * A render-only card with optional image, description and action button.
+ * The action uses the Button component, as an example of nesting components.
  *
  * @package rtCamp\Theme\Elementary
  *

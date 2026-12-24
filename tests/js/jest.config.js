@@ -1,9 +1,6 @@
 module.exports = {
 	rootDir: '../../',
-	// Mirrors what @wordpress/jest-preset-default provided before
-	// @wordpress/scripts 36 dropped it: a DOM, the same test discovery,
-	// and style imports mapped to a mock. babel-jest is Jest's default
-	// transform and reads babel.config.js.
+	// Stands in for @wordpress/jest-preset-default, which @wordpress/scripts 36 dropped.
 	testEnvironment: 'jsdom',
 	testMatch: [
 		'**/__tests__/**/*.[jt]s?(x)',

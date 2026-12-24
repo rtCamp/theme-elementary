@@ -1,23 +1,14 @@
 /**
- * Wrapper config for the `start:blocks` invocation.
+ * Webpack config for `start:blocks`.
  *
- * Layered on top of wp-scripts' default config to adjust the webpack-dev-server
- * 6 setup that `wp-scripts start --hot` runs for blocks. The stock config adds
- * a `/build` proxy whose target is hardcoded to `localhost:8887`. Block HMR
- * doesn't use it, and once the port comes from `BLOCKS_DEV_SERVER_PORT` it
- * would point at whatever else listens on 8887, so we remove it.
- *
- * All dev-server knobs are read from `.env.local` so they can change without
- * editing this file.
+ * Adjusts the webpack-dev-server setup that `wp-scripts start --hot` uses for
+ * blocks. Settings come from `.env.local`.
  */
 
 /**
  * External dependencies
  */
-/*
- * `quiet: true` suppresses dotenv's per-run "injecting env" banner, which is
- * noisy on every rebuild in watch mode.
- */
+// `quiet` hides dotenv's "injected env" log line.
 require('dotenv').config({ path: '.env.local', quiet: true });
 
 /**
@@ -28,8 +19,7 @@ const config = require('@wordpress/scripts/config/webpack.config');
 const DEFAULT_DEV_SERVER_PORT = 8887;
 
 /**
- * Parse a TCP port from an env value, falling back when it is missing or not a
- * valid port number (1–65535).
+ * Parse a TCP port from an env value, or return the fallback if it isn't one.
  *
  * @param {string|undefined} value    Raw env value.
  * @param {number}           fallback Port to use when `value` is invalid.
@@ -55,10 +45,7 @@ const devServerPort = toPort(
  * @return {Object} The same config, with the dev-server changes applied.
  */
 const fixDevServer = (singleConfig) => {
-	/*
-	 * Only the script config carries a devServer; the module config sets it to
-	 * `false` (or omits it) and needs no changes.
-	 */
+	// Only the script config has a devServer.
 	if (!singleConfig || !singleConfig.devServer) {
 		return singleConfig;
 	}
@@ -69,16 +56,13 @@ const fixDevServer = (singleConfig) => {
 	 */
 	delete singleConfig.devServer.proxy;
 
-	/*
-	 * Multiple sites can run the dev server at once, so the port is read from
-	 * .env.local (BLOCKS_DEV_SERVER_PORT) rather than hardcoded.
-	 */
+	// Configurable so several sites can run the dev server at once.
 	singleConfig.devServer.port = devServerPort;
 
 	/*
-	 * Restrict host checks to localhost (and the configured local host) instead
-	 * of the blanket `--allowed-hosts all`, to avoid DNS-rebinding exposure if
-	 * the port is reachable on the network.
+	 * Accept WP_HOST as well as localhost (IP addresses are always accepted). This
+	 * is narrower than 'all', which would expose the port to DNS rebinding on the
+	 * network.
 	 */
 	singleConfig.devServer.allowedHosts = [
 		'localhost',

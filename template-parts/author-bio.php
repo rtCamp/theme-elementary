@@ -23,7 +23,6 @@ $name   = (string) ( $args['name'] ?? '' );
 $bio    = (string) ( $args['bio'] ?? '' );
 $avatar = (string) ( $args['avatar'] ?? '' );
 
-// Nothing to show — don't render an empty shell.
 if ( '' === $name && '' === $bio ) {
 	return;
 }

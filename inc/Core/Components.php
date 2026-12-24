@@ -17,9 +17,8 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 /**
  * Class Components
  *
- * The theme's component loader: namespaces its components/handles under the
- * theme context and registers their assets through the theme's shared Assets
- * instance (its AssetLoader).
+ * Namespaces component handles under the theme and registers their assets
+ * through the shared Assets instance.
  *
  * @since 1.0.0
  */

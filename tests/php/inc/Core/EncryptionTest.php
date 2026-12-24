@@ -36,8 +36,8 @@ class EncryptionTest extends TestCase {
 	}
 
 	/**
-	 * A keyless framework Encryptor refuses to encrypt — the invariant the
-	 * service falls through to when ELEMENTARY_ENCRYPTION_KEY is missing.
+	 * A keyless framework Encryptor refuses to encrypt, which is what the
+	 * service falls back to without ELEMENTARY_ENCRYPTION_KEY.
 	 */
 	public function test_missing_key_throws(): void {
 		$this->expectException( \RuntimeException::class );

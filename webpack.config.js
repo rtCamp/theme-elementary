@@ -11,9 +11,9 @@ const rtlcss = require('rtlcss');
 const { optimize: svgoOptimize } = require('svgo');
 
 /**
- * Tailwind (opt-in). The theme.json token plugin is wired only when the entry
- * file exists; the build skips it otherwise. Runtime enqueue is gated separately
- * on ELEMENTARY_THEME_ENABLE_TAILWIND (see functions.php / Assets.php).
+ * Tailwind is opt-in. The theme.json token plugin loads only when the entry file
+ * exists. PHP decides separately whether to enqueue the CSS, from
+ * ELEMENTARY_THEME_ENABLE_TAILWIND and the elementary_theme_tailwind_enabled filter.
  */
 const tailwindEntry = path.resolve(
 	process.cwd(),
@@ -37,25 +37,19 @@ const isWatch =
 	process.argv.includes('--watch') || process.argv.includes('watch') || isHot;
 
 if (isWatch) {
-	/*
-	 * `quiet: true` suppresses dotenv's per-run "injecting env" banner, which is
-	 * noisy on every rebuild in watch mode.
-	 */
+	// `quiet` hides dotenv's "injected env" log line.
 	require('dotenv').config({ path: '.env.local', quiet: true });
 }
 
-// HMR (BrowserSync) master switch read from .env.local (ENABLE_HMR), defaulting
-// on; only an explicit off value disables it. Mirrors is_hmr_enabled() in
-// inc/Core/Assets.php so one flag controls both the BrowserSync server (here)
-// and its client enqueue (PHP).
+// ENABLE_HMR from .env.local, on unless set to an off value. Keep in step with
+// is_hmr_enabled() in inc/Core/Assets.php, which gates the client script.
 const hmrFlag = String(process.env.ENABLE_HMR || '').toLowerCase();
 const isHmrEnabled = !['false', '0', 'no', 'off'].includes(hmrFlag);
 
 const DEFAULT_BS_PORT = 3001;
 
 /**
- * Parse a TCP port from an env value, falling back when it is missing or not a
- * valid port number (1–65535).
+ * Parse a TCP port from an env value, or return the fallback if it isn't one.
  *
  * @param {string|undefined} value    Raw env value.
  * @param {number}           fallback Port to use when `value` is invalid.
@@ -89,9 +83,6 @@ const rootPath = (...parts) => path.resolve(process.cwd(), ...parts);
 
 /**
  * Get a webpack plugin constructor name.
- *
- * The config filters by constructor name when it needs to remove or adjust a
- * plugin supplied by `@wordpress/scripts`.
  *
  * @param {Object} plugin Webpack plugin instance.
  * @return {string} Plugin constructor name.
@@ -157,18 +148,11 @@ const BROWSER_SYNC_FILES = [
 /**
  * Read all file entries by scanning context subdirectories.
  *
- * Recursively scans each context subdirectory (frontend/, admin/, editor/)
- * inside the given directory, collecting files whose names do not start with
- * `_` or `.`. If none of the context subdirectories exist, the directory
- * itself is scanned recursively instead.
- *
- * If two files resolve to the same entry key, the first file is kept and a
- * warning is emitted. This covers same-name files differing only by extension
- * (e.g. `foo.js` + `foo.ts`).
- *
- * Note: directory entries are read with `withFileTypes`, whose dirents do not
- * resolve symlinks — a symlinked subdirectory reports `isDirectory() === false`
- * and is silently skipped rather than walked. Use real directories under `src/`.
+ * Scans frontend/, admin/ and editor/ recursively, or the directory itself if
+ * none exist, skipping names that start with `_` or `.`. When two files map to
+ * the same entry (e.g. `foo.js` and `foo.ts`) the first wins and a warning is
+ * logged. A symlinked subdirectory isn't walked; it is added as an entry itself,
+ * so use real directories.
  *
  * @param {string}   dir                 Base directory to scan.
  * @param {Object}   options             Options.
@@ -198,7 +182,6 @@ const readAllFileEntries = (
 
 	const addEntry = (entryName, fullPath) => {
 		if (entries[entryName]) {
-			// Keep first discovery stable, but surface collisions for debugging.
 			// eslint-disable-next-line no-console
 			console.warn(
 				`Duplicate webpack entry "${entryName}" ignored: ${fullPath} (keeping ${entries[entryName]})`
@@ -247,11 +230,9 @@ const readAllFileEntries = (
 /**
  * Read component entry files from src/components/{component}/{component}.{ext}.
  *
- * Note: if more than one file matches the component basename (e.g. both
- * `card.js` and `card.ts` exist), the first match returned by `readdirSync`
- * wins — keep one entry file per component. Component directories are read with
- * `withFileTypes`, so a symlinked component folder is skipped (reported as a
- * non-directory) rather than scanned.
+ * Keep one entry file per component: if `card.scss` and `card.sass` both exist,
+ * whichever `readdirSync` returns first wins. Symlinked component folders are
+ * skipped.
  *
  * @param {string} dir     Component source directory.
  * @param {RegExp} pattern File extension pattern to match.
@@ -309,9 +290,9 @@ class CleanBuildPlugin {
 	/**
 	 * Clean the full build directory once when webpack starts.
 	 *
-	 * Multiple compilers share this plugin through `sharedConfig`; the static
-	 * flag prevents watch rebuilds or sibling compilers from deleting each
-	 * other's freshly emitted assets.
+	 * Every compiler except moduleScripts shares this plugin through `sharedConfig`;
+	 * the static flag stops watch rebuilds and sibling compilers deleting each
+	 * other's output.
 	 *
 	 * @param {import('webpack').Compiler} compiler Webpack compiler.
 	 */
@@ -337,9 +318,8 @@ class CssAssetRtlPlugin {
 	/**
 	 * Emit an RTL counterpart next to every compiled CSS asset.
 	 *
-	 * The stock WordPress RTL plugin writes `[name]-rtl.css` relative to the
-	 * JavaScript output path. This plugin derives the RTL filename from the
-	 * actual emitted CSS asset path, keeping files under `assets/build/css`.
+	 * The stock RtlCssPlugin writes `[name]-rtl.css` relative to the JS output
+	 * path; this one writes it beside the CSS file.
 	 *
 	 * @param {import('webpack').Compiler} compiler Webpack compiler.
 	 */
@@ -442,9 +422,8 @@ const setCssOutputPath = (plugin) => {
 /**
  * Disable WDS/Fast Refresh behavior for compilers that should write files only.
  *
- * `wp-scripts --hot` injects webpack-dev-server and React Refresh into the
- * base script config. Frontend JS, standalone CSS, and module builds need to
- * keep writing files to disk without subscribing to editor HMR.
+ * `wp-scripts --hot` adds webpack-dev-server and React Refresh to the base
+ * config; frontend JS, CSS and module builds must keep writing to disk.
  *
  * @param {Object} config Webpack config.
  * @return {Object} Webpack config without Fast Refresh/WDS behavior.
@@ -515,9 +494,8 @@ const getCopyPlugin = () =>
 /**
  * Create BrowserSync only for watch mode.
  *
- * BrowserSync watches frontend-facing build files and template files. Generated
- * PHP asset manifests are excluded so CSS changes can be injected without a
- * full page reload.
+ * Generated PHP asset files are not watched, so CSS changes are injected
+ * without a full page reload.
  *
  * @return {Array} BrowserSync plugin instances.
  */
@@ -554,15 +532,13 @@ const getBrowserSyncPlugins = () => {
 	];
 };
 
-// Extend the default config.
 const sharedConfig = {
 	...scriptConfig,
 	watchOptions: {
 		...(scriptConfig.watchOptions || {}),
 		/*
-		 * assets/build/** must be ignored to prevent an infinite rebuild loop:
-		 * Tailwind v4's content detection treats build output as potential template
-		 * files, so without this, each webpack emit triggers another rebuild.
+		 * Tailwind v4 treats build output as template files, so without this
+		 * each emit would trigger another rebuild.
 		 */
 		ignored: [
 			'**/node_modules/**',
@@ -577,12 +553,9 @@ const sharedConfig = {
 	plugins: [
 		new CleanBuildPlugin(),
 		/*
-		 * Strip wp-scripts' inherited CopyPlugin (its actual class is `CopyPlugin`,
-		 * not `CopyWebpackPlugin` — that's just wp-scripts' import alias). It would
-		 * otherwise copy block.json/render.php from src/blocks/ into the JS output
-		 * at assets/build/js/blocks/, which is redundant — block compilation is
-		 * owned by the dedicated `build:blocks` script and lands in
-		 * assets/build/blocks/. Keep all other inherited plugins.
+		 * Drop wp-scripts' CopyPlugin (imported there as CopyWebpackPlugin). It
+		 * would copy block.json and render.php into assets/build/js/blocks/, but
+		 * `build:blocks` already builds blocks into assets/build/blocks/.
 		 */
 		...scriptConfig.plugins
 			.filter(isNotPlugin('CopyPlugin'))

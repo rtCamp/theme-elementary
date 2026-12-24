@@ -5,7 +5,6 @@
 	<!-- See https://github.com/WordPress-Coding-Standards/WordPress-Coding-Standards/wiki -->
 	<!-- See https://github.com/wimg/PHPCompatibility -->
 
-	<!-- Set a description for this ruleset. -->
 	<description>A custom set of code standard rules to check for WordPress themes.</description>
 
 	<!--
@@ -15,19 +14,15 @@
 	#############################################################################
 	-->
 
-	<!-- Only check the PHP, CSS and SCSS files. JS files are checked separately with JSCS and JSHint. -->
 	<arg name="extensions" value="php"/>
 
 	<!-- Show sniff codes in all reports -->
 	<arg value="s"/>
 
-	<!-- Check all files in this directory and the directories below it. -->
 	<file>.</file>
 
-	<!-- Strip the filepaths down to the relevant bit. -->
 	<arg name="basepath" value="./" />
 
-	<!-- Check up to 20 files simultaneously. -->
 	<arg name="parallel" value="20" />
 
 	<rule ref="Squiz.Classes.ClassFileName">
@@ -45,7 +40,7 @@
 	-->
 
 	<rule ref="rtCampWP">
-		<!-- Excluding sniff to allow shorthand array syntax usage. -->
+		<!-- Allow short array syntax. -->
 		<exclude name="Universal.Arrays.DisallowShortArraySyntax.Found" />
 	</rule>
 
@@ -55,8 +50,7 @@
 	#############################################################################
 	-->
 
-	<!-- Verify that the text_domain is set to the desired text-domain.
-		Add one <element> per additional valid text domain. -->
+	<!-- Add one <element> per additional valid text domain. -->
 	<rule ref="WordPress.WP.I18n">
 		<properties>
 			<property name="text_domain" type="array">
@@ -65,8 +59,7 @@
 		</properties>
 	</rule>
 
-	<!-- Allow for theme specific exceptions to the file name rules based
-		on the theme hierarchy. -->
+	<!-- Allow template hierarchy file names. -->
 	<rule ref="WordPress.Files.FileName">
 		<properties>
 			<property name="is_theme" value="true"/>
@@ -75,9 +68,7 @@
 		<exclude name="WordPress.Files.FileName.NotHyphenatedLowercase" />
 	</rule>
 
-	<!-- Set the minimum supported WP version. This is used by several sniffs.
-		The minimum version set here should be in line with the minimum WP version
-		as set in the "Requires at least" tag in the readme.txt file. -->
+	<!-- Keep in line with "Requires at least" in style.css. -->
 	<config name="minimum_supported_wp_version" value="6.6"/>
 
 	<rule ref="WordPress.Arrays.MultipleStatementAlignment">
@@ -91,8 +82,7 @@
 		</properties>
 	</rule>
 
-	<!-- Verify that everything in the global namespace is prefixed with a theme specific prefix.
-		Multiple valid prefixes can be provided as a comma-delimited list. -->
+	<!-- Add one <element> per additional valid global prefix. -->
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
@@ -110,9 +100,7 @@
 		<exclude-pattern>tests/*</exclude-pattern>
 	</rule>
 
-	<!-- The wp:example:* region markers in inc/Main.php are intentional scaffold tags
-	     (stripped by `npm run init`), not prose comments, so exempt just those lines
-	     from the inline-comment end-char rule. -->
+	<!-- inc/Main.php has wp:example:* markers (stripped by `npm run init`) with no end punctuation. -->
 	<rule ref="Squiz.Commenting.InlineComment.InvalidEndChar">
 		<exclude-pattern>inc/Main.php</exclude-pattern>
 	</rule>
@@ -122,10 +110,8 @@
 	</rule>
 
 	<!--
-		rtCampWP bundles the VIP sniffs itself, so the exclusion above (which only
-		applies to this ruleset's own WordPress-VIP-Go reference) no longer reaches
-		them. Tests legitimately write temp fixtures; the VIP filesystem restrictions
-		target production runtime code.
+		rtCampWP bundles the VIP sniffs, so the WordPress-VIP-Go exclusion above
+		doesn't reach them. Tests write temp fixtures.
 	-->
 	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
 		<exclude-pattern>tests/*</exclude-pattern>
@@ -154,7 +140,6 @@
 		<exclude name="Generic.Arrays.DisallowShortArraySyntax.Found"/>
 	</rule>
 
-	<!-- Exclude patterns folder -->
 	<exclude-pattern>*patterns/*</exclude-pattern>
 
 	<!-- Third-party or auto-generated code -->

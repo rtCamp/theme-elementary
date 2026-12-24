@@ -6,22 +6,18 @@
  * search-replaces files under bin/.
  */
 
-// functions.php and the theme's Tailwind enable constant (derived from the
-// resolved identity). functions.php defines it false by default; the feature
-// flips it, and Assets.php enqueues off it.
+// The Tailwind feature flips this constant in functions.php (false by default).
 const tailwindEntry = () => 'functions.php';
 const tailwindConst = (api) => `${api.identity.constantPrefix}_ENABLE_TAILWIND`;
 
 const fs = require('fs');
 const path = require('path');
 
-// theme-elementary's own repository files, kept out of new projects. Cleanup also runs on
-// --reinit, "Re-run full setup" and --clean, and a project's own CODEOWNERS,
-// SECURITY.md, .gitattributes, issue forms or docs workflow live at these same
-// paths, so they are removed on first setup only: before init writes
-// .wp-scaffold.json.
-// .gitattributes export-ignores the same paths; tests/js/starter-files.test.js
-// keeps the two lists in step.
+// theme-elementary's own repository files. Cleanup also runs on --reinit and
+// --clean, when a project may have its own files at these paths, so they are
+// removed on first setup only (when .wp-scaffold.json doesn't exist yet).
+// tests/js/starter-files.test.js checks that every export-ignore path in
+// .gitattributes is a cleanup target.
 const STARTER_REPO_FILES = [
 	'tests/js/starter-files.test.js',
 	'.gitattributes',
@@ -73,10 +69,7 @@ module.exports = {
 
 	steps: { composer: true, cleanup: true, git: true, hooks: true },
 
-	// Optional features toggled in manage mode. Tailwind enqueue is gated on the
-	// ELEMENTARY_THEME_ENABLE_TAILWIND constant in functions.php; the feature flips
-	// it and adds/removes the entry CSS, PostCSS config and deps. webpack still
-	// gates the theme.json token plugin on the entry file at build time.
+	// Optional features, toggled in manage mode.
 	featuresDir: 'bin/features',
 	features: [
 		{
@@ -114,9 +107,8 @@ module.exports = {
 			label: 'HMR (BrowserSync live reload)',
 			description:
 				'Live reload in watch mode. Toggling flips ENABLE_HMR in .env.local, which webpack (BrowserSync server) and PHP (client enqueue) both honour. Default on; deps stay installed.',
-			// No files or deps: the code lives in webpack.config.js + Assets.php
-			// permanently and is gated on the flag. detect reads the live flag,
-			// defaulting on when .env.local (gitignored) has no ENABLE_HMR.
+			// No files or deps: webpack.config.js and Assets.php always ship the
+			// code and read the flag. A missing ENABLE_HMR counts as on.
 			onEnable: (api) => api.setEnv('.env.local', 'ENABLE_HMR', 'true'),
 			onDisable: (api) => api.setEnv('.env.local', 'ENABLE_HMR', 'false'),
 			detect: (api) => {
@@ -129,10 +121,9 @@ module.exports = {
 		},
 	],
 
-	// First-run "which example sets to remove?" prompt. The three module groups
-	// share inc/Main.php, so each scopes its own region with a keyed marker
-	// (wp:example:<key>); components and patterns are delete-only (auto-discovered,
-	// nothing to strip). Markers are stripped either way; code/files drop on remove.
+	// Example sets offered for removal on first run. The module groups share
+	// inc/Main.php, so each marks its region with wp:example:<key>. Markers are
+	// stripped either way; code and files go only when a set is removed.
 	examples: {
 		marker: 'wp:example',
 		groups: [
@@ -185,10 +176,7 @@ module.exports = {
 		],
 	},
 
-	// Starter-only files removed after setup. The repository files from
-	// `.gitattributes` down are theme-elementary's own; `.gitattributes`
-	// export-ignores them, so a `composer create-project` copy never has them
-	// and this only matters for a git clone. Keep both lists in step.
+	// Starter-only files removed after setup.
 	cleanup: {
 		targets: [
 			'.github/copilot-instructions.md',
@@ -196,9 +184,8 @@ module.exports = {
 			'.github/instructions',
 			'languages',
 			...(firstSetup ? STARTER_REPO_FILES : []),
-			// The starter's own release workflow, config and manifest. Cleanup also runs
-			// on re-init and --clean, so both paths are named for the starter: a
-			// project's own release-please files never live there.
+			// The starter's release workflow. Safe on every run: a project's own
+			// release-please files never use these paths.
 			'.github/release-starter',
 			'.github/workflows/release-starter.yml',
 		],

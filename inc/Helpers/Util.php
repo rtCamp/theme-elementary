@@ -2,24 +2,16 @@
 /**
  * General-purpose theme utility helpers.
  *
- * Stateless utility class — pure functions wrapped in a namespace.
- * Final + private constructor: must be used statically, never instantiated.
- *
- * The service accessors (logger / encryption / templates) return the theme's
- * shared framework service from the container, so callers use the framework
- * API directly with no extra wrapping:
+ * The service accessors return the theme's shared services, so call their API
+ * directly:
  *
  *   Util::logger()->info( 'Cache warmed', [ 'items' => 42 ] );
  *   $cipher = Util::encryption()->encrypt( $secret );
  *   Util::templates()->render( 'content', 'card', [ 'title' => 'Hi' ] );
  *
- * The component / template / encrypt wrappers below stay for the common cases.
- * Add a new shared service by adding the Core\<Service> class (implementing
- * Shareable) to Main::CLASSES and a one-line accessor here.
- *
- * Future helper classes (string, cache, url, …) should be siblings of this
- * one under `inc/Helpers/`. Keep `Util` for cross-cutting bits that don't
- * earn their own dedicated class.
+ * To add a shared service, add a Core\<Service> class implementing Shareable
+ * to Main::CLASSES and a one-line accessor here. Put new helper classes
+ * (string, cache, url) next to this one in `inc/Helpers/`.
  *
  * @package rtCamp\Theme\Elementary\Helpers
  */
@@ -43,7 +35,7 @@ use rtCamp\Theme\Elementary\Main;
 final class Util {
 
 	/**
-	 * Disallow instantiation — this class only exposes static helpers.
+	 * Static helpers only.
 	 */
 	private function __construct() {}
 
@@ -177,9 +169,9 @@ final class Util {
 	/**
 	 * Whether a theme feature flag is enabled.
 	 *
-	 * Delegates to the shared FeatureRegistry. Safe to call at hook time;
-	 * do not call from constructors during Main::load() since that runs before
-	 * hook registration — use can_register() via AbstractFeature instead.
+	 * Don't call it from a constructor during Main::load(): flags of features
+	 * loaded later aren't registered yet, so it returns false. Features should
+	 * rely on AbstractFeature::can_register().
 	 *
 	 * @param string $flag Feature-flag slug, e.g. 'author-bio'.
 	 *

@@ -16,10 +16,8 @@ use rtCamp\WPPrimitives\Utils\FeatureSelectorSettingsPage;
 /**
  * Class FeaturesSettingsPage
  *
- * Admin UI for the theme's feature flags, at Settings → Features (slug
- * `elementary-features`). The framework page renders one checkbox per flag
- * registered on the injected selector and shows constant-overridden flags as
- * locked — only the titles are overridden here, for the theme text domain.
+ * Feature flags page at Settings > Features, rendered by the framework. This
+ * class supplies the theme's FeatureRegistry and the page titles.
  *
  * @since 1.0.0
  */
