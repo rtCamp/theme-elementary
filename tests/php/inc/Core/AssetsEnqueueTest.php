@@ -79,7 +79,8 @@ class AssetsEnqueueTest extends TestCase {
 	}
 
 	/**
-	 * Navigation markup pulls in the navigation script and style.
+	 * Navigation markup pulls in the navigation script. Its stylesheet loads
+	 * through the block style folder instead (see AssetsBlockStylesTest).
 	 */
 	public function test_navigation_block_enqueues_its_assets(): void {
 		$assets = $this->registered_assets();
@@ -89,7 +90,7 @@ class AssetsEnqueueTest extends TestCase {
 
 		$this->assertSame( $markup, $result );
 		$this->assertTrue( wp_script_is( 'elementary-theme-core-navigation', 'enqueued' ) );
-		$this->assertTrue( wp_style_is( 'elementary-theme-core-navigation', 'enqueued' ) );
+		$this->assertFalse( wp_style_is( 'elementary-theme-core-navigation', 'registered' ) );
 	}
 
 	/**
@@ -103,7 +104,6 @@ class AssetsEnqueueTest extends TestCase {
 		$this->assertSame( 'raw', $assets->enqueue_block_specific_assets( 'raw', [] ) );
 
 		$this->assertFalse( wp_script_is( 'elementary-theme-core-navigation', 'enqueued' ) );
-		$this->assertFalse( wp_style_is( 'elementary-theme-core-navigation', 'enqueued' ) );
 	}
 
 	/**
@@ -221,7 +221,7 @@ class AssetsEnqueueTest extends TestCase {
 	 * @return Assets Assets with its handles registered.
 	 */
 	private function registered_assets(): Assets {
-		foreach ( [ 'js/frontend/core-navigation.js', 'css/frontend/core-navigation.css', 'css/frontend/styles.css', 'css/frontend/tailwind.css' ] as $relative ) {
+		foreach ( [ 'js/frontend/core-navigation.js', 'css/frontend/styles.css', 'css/frontend/tailwind.css' ] as $relative ) {
 			$file = untrailingslashit( ELEMENTARY_THEME_PATH ) . '/assets/build/' . $relative;
 
 			if ( ! file_exists( $file ) ) {

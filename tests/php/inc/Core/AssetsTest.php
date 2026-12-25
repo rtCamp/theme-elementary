@@ -77,6 +77,7 @@ class AssetsTest extends TestCase {
 		$this->assertGreaterThan( 0, has_action( 'wp_enqueue_scripts', [ $this->instance, 'register_assets' ] ) );
 		$this->assertGreaterThan( 0, has_action( 'wp_enqueue_scripts', [ $this->instance, 'enqueue_assets' ] ) );
 		$this->assertGreaterThan( 0, has_filter( 'render_block', [ $this->instance, 'enqueue_block_specific_assets' ] ) );
+		$this->assertGreaterThan( 0, has_action( 'init', [ $this->instance, 'register_block_styles' ] ) );
 	}
 
 	/**
@@ -97,7 +98,6 @@ class AssetsTest extends TestCase {
 		// AssetLoader only registers a handle when its built file exists, and the
 		// PHP test job runs without a front-end build.
 		$this->write_build_asset( 'js/frontend/core-navigation.js' );
-		$this->write_build_asset( 'css/frontend/core-navigation.css' );
 		$this->write_build_asset( 'css/frontend/styles.css' );
 		$this->write_build_asset( 'css/frontend/tailwind.css' );
 
