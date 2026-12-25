@@ -56,7 +56,7 @@ For HTTPS, custom ports, or block refresh, read [Live reload](hmr.md). Leave `WP
 Run these once, from the host machine, before committing or opening a PR — they're the same checks CI runs, just faster to iterate on locally:
 
 ```bash
-npm run test:js -- --runInBand --watch=false
+npm run test:js
 npm run lint:js
 npm run lint:css
 npm run lint:package-json
@@ -66,11 +66,13 @@ composer phpstan
 
 `npm run lint:js` reads `eslint.config.mjs`, `npm run lint:css` reads `.stylelintrc.json`, `composer phpcs` reads `phpcs.xml.dist` (the WordPress Theme Coding Standards), and `composer phpstan` reads `phpstan.neon.dist` — edit those files to change the actual rules.
 
-For a focused JavaScript test, add its path while keeping watch mode off:
+For a focused JavaScript test, add its path:
 
 ```bash
-npm run test:js -- --runInBand --watch=false tests/js/webpack-config.test.js
+npm run test:js -- tests/js/webpack-config.test.js
 ```
+
+Vitest runs the tests under `src/` and `tests/js/`; `*.jsdom.test.*` files get a DOM. `npm run test:js:coverage` writes `tests/logs/lcov.info` and an HTML report in `tests/logs/lcov-report/`.
 
 Use PHP compatible with the project's installed checks (PHP 8.2 is the wp-env baseline). To run PHPCS in that container instead:
 
@@ -90,7 +92,7 @@ For a focused PHP test:
 npm run wp-env -- run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/acme-blog -- vendor/bin/phpunit --filter AuthorBioTest
 ```
 
-Use the relevant test name if the example was removed. Keep smoke projects outside this repository so Jest does not discover another project's tests. Use the explicit commands above for a terminating review check; aggregate-script details belong in [maintenance](internal/maintenance.md#checks).
+Use the relevant test name if the example was removed. Keep smoke projects outside this repository. Use the explicit commands above for a terminating review check; aggregate-script details belong in [maintenance](internal/maintenance.md#checks).
 
 ## Build for delivery
 

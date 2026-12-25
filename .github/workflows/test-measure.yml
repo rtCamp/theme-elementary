@@ -24,6 +24,9 @@ jobs:
       test-php-exclude: '[]'
       lint-js-files-command: npm run lint:js:files
       lint-css-files-command: npm run lint:css:files
+      # The defaults add Jest's --ci and --cacheDirectory, which Vitest rejects.
+      test-js-command: npm run test:js
+      test-js-cache: false
 
       # Optional wp-ci inputs at their upstream defaults. Uncomment to change.
       # skip: ''                # lint-css,lint-js,lint-php,test-js,test-php,build,build-artifact,a11y

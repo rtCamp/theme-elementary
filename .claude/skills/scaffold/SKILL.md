@@ -162,15 +162,15 @@ For block scaffolds, surface a developer action before testing: "run `npm run bu
 | D | Re-run. Confirm that one test passes. |
 | E | Loop B-D one test at a time. |
 | F | Once green, refactor; re-run. |
-| G | Final gates - all must pass: full PHPUnit suite (`npm run test:php`), full Jest suite if JS touched (`npm run test:js`), `composer phpcs:fix` (phpcbf), `composer phpcs` (phpcs), `composer phpstan` (PHPStan), `npm run lint:js`. **Run the PHP linters inside wp-env** - the host PHP may be newer than the pinned WPCS supports and will abort the sniffs (see Pilot environment). Never silence a real phpcs/phpstan finding with a blanket ignore; fix it, or escalate (§8). |
+| G | Final gates - all must pass: full PHPUnit suite (`npm run test:php`), full Vitest suite if JS touched (`npm run test:js`), `composer phpcs:fix` (phpcbf), `composer phpcs` (phpcs), `composer phpstan` (PHPStan), `npm run lint:js`. **Run the PHP linters inside wp-env** - the host PHP may be newer than the pinned WPCS supports and will abort the sniffs (see Pilot environment). Never silence a real phpcs/phpstan finding with a blanket ignore; fix it, or escalate (§8). |
 
 Frameworks per kind:
 
 | Kind | Framework |
 |---|---|
 | `wp/shortcode`, `wp/settings-page`, `wp/admin-page`, `wp/registrable` (and companion-plugin `wp/cpt`/`wp/taxonomy`/`wp/cron`/`wp/cli`/`wp/rest`) | PHPUnit |
-| `wp/block-dynamic` | Jest (edit.js) + PHPUnit (render method) |
-| `block/interactive` | Jest + Playwright |
+| `wp/block-dynamic` | Vitest + React Testing Library in `test/*.jsdom.test.jsx` (rename the scaffolded `edit.js` to `edit.jsx`: Vitest parses JSX only there) + PHPUnit (render method) |
+| `wp/block-interactive` | Vitest + Playwright |
 | `ci/*` | actionlint + yaml-parse |
 
 ### 8. Escalate when stuck - do not guess

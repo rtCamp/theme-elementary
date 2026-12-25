@@ -83,7 +83,7 @@ grep -A 8 '"autoload"' composer.json 2>/dev/null
 
 ```bash
 ls .editorconfig phpcs.xml.dist phpstan.neon.dist eslint.config.mjs .stylelintrc.json \
-   phpunit.xml.dist jest.config.js .pa11yci.json 2>/dev/null
+   phpunit.xml.dist {jest,vitest}.config.{js,cjs,mjs,ts,cts,mts,json} .pa11yci.json 2>/dev/null
 ```
 
 **Existing namespace (if PSR-4 missing):**
@@ -111,7 +111,7 @@ Construct the plan in two phases: **project setup** and **feature scaffolds**.
 | JS present | `lint/eslint` | `eslint.config.mjs` exists |
 | CSS or SCSS present | `lint/stylelint` | `.stylelintrc.json` exists |
 | Developer wants PHP tests | `setup/phpunit` | `phpunit.xml.dist` exists |
-| Developer wants JS tests | `setup/jest` | `jest.config.js` exists |
+| Developer wants JS tests | `setup/jest` | `vitest.config.*` or a Jest config exists |
 | Developer wants a11y tests | `setup/pa11y` | `.pa11yci.json` exists |
 
 #### Phase B: Feature scaffolds
