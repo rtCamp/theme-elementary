@@ -1,9 +1,9 @@
 /**
  * ESLint configuration.
  *
- * Uses the Jest entry of the shared `@rtcamp/eslint-config`.
+ * Uses the shared `@rtcamp/eslint-config`.
  */
-import rtCampConfig from '@rtcamp/eslint-config/jest';
+import rtCampConfig from '@rtcamp/eslint-config';
 
 export default [
 	...rtCampConfig,
@@ -13,7 +13,6 @@ export default [
 			'**/node_modules/**',
 			'**/vendor/**',
 			'assets/build/**',
-			// Jest coverage output (coverageDirectory in tests/js/jest.config.js).
 			'coverage/**',
 			'tests/logs/**',
 		],

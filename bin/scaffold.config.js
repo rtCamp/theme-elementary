@@ -137,7 +137,7 @@ module.exports = {
 					'patterns/media-text-interactive.php',
 					'src/js/frontend/modules/media-text.js',
 					'tests/php/inc/Modules/BlockExtensions',
-					'tests/js/media-text.test.js',
+					'tests/js/media-text.jsdom.test.js',
 				],
 			},
 			{
