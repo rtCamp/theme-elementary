@@ -11,7 +11,7 @@ namespace rtCamp\Theme\Elementary\Modules\Settings;
 
 use rtCamp\Theme\Elementary\Core\FeatureRegistry;
 use rtCamp\Theme\Elementary\Main;
-use rtCamp\WPPrimitives\Utils\FeatureSelectorSettingsPage;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Utils\FeatureSelectorSettingsPage;
 
 /**
  * Class FeaturesSettingsPage

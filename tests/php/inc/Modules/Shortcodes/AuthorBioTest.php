@@ -12,7 +12,7 @@ use rtCamp\Theme\Elementary\Core\Templates;
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Modules\Shortcodes\AuthorBio;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\WPPrimitives\Contracts\Interfaces\ConditionallyRegistrable;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\ConditionallyRegistrable;
 
 /**
  * Class AuthorBioTest

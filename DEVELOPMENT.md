@@ -107,7 +107,7 @@ declare( strict_types = 1 );
 
 namespace rtCamp\Theme\Acme_Blog\Modules;
 
-use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
+use rtCamp\Theme\Acme_Blog\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
 
 final class ReadingTime implements Registrable {
 	public function register_hooks(): void {
@@ -179,7 +179,7 @@ declare( strict_types = 1 );
 
 namespace Acme\Content\Modules\PostTypes;
 
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractPostType;
+use rtCamp\Theme\Acme_Blog\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractPostType;
 
 final class Book extends AbstractPostType {
 	public static function get_slug(): string {
@@ -215,7 +215,7 @@ declare( strict_types = 1 );
 
 namespace Acme\Content\Modules\Taxonomies;
 
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractTaxonomy;
+use rtCamp\Theme\Acme_Blog\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractTaxonomy;
 
 final class Genre extends AbstractTaxonomy {
 	public static function get_slug(): string {

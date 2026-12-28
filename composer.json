@@ -44,6 +44,8 @@
 		"phpcs": "@php ./vendor/bin/phpcs",
 		"phpcs:fix": "@php ./vendor/bin/phpcbf",
 		"phpstan": "phpstan analyse --memory-limit=1G",
+		"prefix-namespaces": "@php bin/prefix-namespaces.php",
+		"post-autoload-dump": "@prefix-namespaces",
 		"post-install-cmd": [
 			"npm i"
 		],
@@ -54,6 +56,16 @@
 			"ignore": [
 				"szepeviktor/phpstan-wordpress"
 			]
+		},
+		"strauss": {
+			"target_directory": "vendor",
+			"namespace_prefix": "rtCamp\\Theme\\Elementary\\Vendor\\",
+			"packages": [
+				"rtcamp/wp-primitives"
+			],
+			"optimize_autoloader": false,
+			"include_modified_date": false,
+			"include_author": false
 		}
 	}
 }

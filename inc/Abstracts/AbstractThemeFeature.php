@@ -11,8 +11,8 @@ namespace rtCamp\Theme\Elementary\Abstracts;
 
 use rtCamp\Theme\Elementary\Core\FeatureRegistry;
 use rtCamp\Theme\Elementary\Main;
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractFeature;
-use rtCamp\WPPrimitives\Utils\FeatureSelector;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractFeature;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Utils\FeatureSelector;
 
 /**
  * Class AbstractThemeFeature

@@ -12,7 +12,7 @@ declare( strict_types = 1 );
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Modules\Settings\ThemeOptions;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage;
 
 /**
  * Class ThemeOptionsTest

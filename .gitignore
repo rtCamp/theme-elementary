@@ -38,3 +38,5 @@ _tailwind-theme.css
 /graphify-out/*
 !/graphify-out/graph.json
 !/graphify-out/GRAPH_REPORT.md
+# Strauss, downloaded by bin/prefix-namespaces.php
+/bin/strauss.phar
