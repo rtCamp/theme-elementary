@@ -60,7 +60,7 @@ npm run init -- --name="Acme Blog" --version=1.0.0 --yes --remove-examples
 | Optional features | HMR updates `.env.local`; Tailwind adds its entry/config and declarations. |
 | State | `.wp-scaffold.json` records identity and feature choices; do not hand-edit it. |
 | Composer | Setup refreshes `composer.lock` for the renamed package and regenerates the autoloader. |
-| Replaced docs | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `CLAUDE.md`, `docs/index.md` and `docs/initialization.md` are replaced by the theme's own versions from `project-docs/`, which is then removed. |
+| Replaced docs | `README.md`, `CHANGELOG.md`, `AGENTS.md`, `docs/index.md` and `docs/initialization.md` are replaced by the theme's own versions from `project-docs/`, which is then removed. |
 | Removed starter files | `.gitattributes`, `CONTRIBUTING.md`, `SECURITY.md`, `docs/getting-started.md`, `docs/internal/`, the knowledge graph (`graphify-out/`, `scripts/graphify/`), the starter's POT file (`languages/`), the AI skills' `evals/`, `tests/js/starter-files.test.js`, and the starter's GitHub files: `CODEOWNERS`, labels, issue forms, and its documentation and release workflows. The other guides and workflows, the pull request template, `dependabot.yml` and the Copilot files stay. |
 | `package.json` | The `homepage`, `repository` and `bugs` URLs are removed, because they point at the starter. Add your repository's own. |
 | AI instructions | `sync-ai` refreshes `.github/instructions/primitives-php.instructions.md` from the installed framework. |

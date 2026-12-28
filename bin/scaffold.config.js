@@ -42,7 +42,6 @@ const STARTER_FILES = [
 const PROJECT_DOCS = [
 	'AGENTS.md',
 	'CHANGELOG.md',
-	'CLAUDE.md',
 	'README.md',
 	'docs/index.md',
 	'docs/initialization.md',

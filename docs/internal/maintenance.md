@@ -18,7 +18,7 @@ If an installation route or feature cannot be exercised, report the missing prer
 
 ### Project docs
 
-First setup replaces the starter's README, changelog, `AGENTS.md`, `CLAUDE.md`, docs index and init guide with versions written for the new theme, and removes the files that only maintain the starter. `cleanup` in `bin/scaffold.config.js` lists both. It runs on first setup only, so a later init can't touch a theme's own files.
+First setup replaces the starter's README, changelog, `AGENTS.md`, docs index and init guide with versions written for the new theme, and removes the files that only maintain the starter. `cleanup` in `bin/scaffold.config.js` lists both. It runs on first setup only, so a later init can't touch a theme's own files.
 
 - `project-docs/` holds the new versions, at the path each one moves to. Its relative links work only from that path. It sits outside `bin/` and `.claude/`, which init skips when it fills in the theme's name.
 - Write `Elementary Theme` for the new theme's name, because init doesn't replace `Theme Elementary`. Link to the starter as `rtCamp/theme-elementary`, with a capital C, because init replaces the lowercase Composer package name.
