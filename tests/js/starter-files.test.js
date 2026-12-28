@@ -189,6 +189,15 @@ const sections = (markdown) =>
 		expect(garbled).toEqual([]);
 	});
 
+	test('has a features guide that uses its own names', () => {
+		// The other guides use "Acme Blog" as an example on purpose.
+		const dir = setUp(clonedFiles(), '--name=Nova Press');
+
+		expect(read(dir, 'docs/features.md')).not.toMatch(
+			/acme|Theme\\Elementary|elementary-theme/i
+		);
+	}, 60000);
+
 	test('keeps its own files when setup runs again', () => {
 		const dir = setUp(clonedFiles());
 		const pkg = JSON.parse(read(dir, 'package.json'));

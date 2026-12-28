@@ -30,12 +30,12 @@ All example sets are kept by default. Removing a set during init deletes its con
 | `components` | Theme: `src/components/button/`, `src/components/card/` | Kept by default; remove during first init only. | Call a component from a PHP template and build its assets. |
 | `patterns` | Theme: `patterns/page-creation-pattern.php` | Kept by default; remove during first init only. | Create a page and use the supplied page-creation pattern. |
 
-For an Acme Blog project that retained the button example, call this from a PHP template:
+If you kept the button example, call this from a PHP template:
 
 ```php
-\rtCamp\Theme\Acme_Blog\Helpers\Util::component(
+\rtCamp\Theme\Elementary\Helpers\Util::component(
     'button',
-    [ 'label' => __( 'Read more', 'acme-blog' ), 'url' => home_url( '/' ) ]
+    [ 'label' => __( 'Read more', 'elementary-theme' ), 'url' => home_url( '/' ) ]
 );
 ```
 
