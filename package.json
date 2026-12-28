@@ -28,7 +28,7 @@
 		"@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
 		"@rtcamp/eslint-config": "^2.0.0",
 		"@rtcamp/stylelint-config": "^2.0.0",
-		"@rtcamp/wp-tooling": "^2.0.0",
+		"@rtcamp/wp-tooling": "^3.0.0",
 		"@wordpress/babel-preset-default": "10.1.0",
 		"@wordpress/browserslist-config": "7.4.1",
 		"@wordpress/env": "12.3.0",

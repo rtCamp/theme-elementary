@@ -13,25 +13,40 @@ const tailwindConst = (api) => `${api.identity.constantPrefix}_ENABLE_TAILWIND`;
 const fs = require('fs');
 const path = require('path');
 
-// theme-elementary's own repository files. Cleanup also runs on --reinit and
-// --clean, when a project may have its own files at these paths, so they are
-// removed on first setup only (when .wp-scaffold.json doesn't exist yet).
-// tests/js/starter-files.test.js checks that every export-ignore path in
-// .gitattributes is a cleanup target.
-const STARTER_REPO_FILES = [
-	'tests/js/starter-files.test.js',
+// theme-elementary's own files, removed on first setup. `.gitattributes` also
+// keeps some of them out of the `composer create-project` archive; the rest ship
+// in it because the starter needs them until setup.
+const STARTER_FILES = [
 	'.gitattributes',
+	'.claude/skills/scaffold/evals',
+	'.claude/skills/setup/evals',
 	'.github/CODEOWNERS',
 	'.github/ISSUE_TEMPLATE/bug.yml',
 	'.github/ISSUE_TEMPLATE/config.yml',
 	'.github/ISSUE_TEMPLATE/feature.yml',
 	'.github/labels.yml',
+	'.github/release-starter',
 	'.github/workflows/documentation.yml',
+	'.github/workflows/release-starter.yml',
+	'CONTRIBUTING.md',
 	'SECURITY.md',
+	'docs/getting-started.md',
+	'docs/internal',
+	'graphify-out',
+	'languages',
+	'scripts/graphify',
+	'tests/js/starter-files.test.js',
 ];
-const firstSetup = !fs.existsSync(
-	path.join(__dirname, '..', '.wp-scaffold.json')
-);
+
+// Files with a version for the new theme in project-docs/, at the same path.
+const PROJECT_DOCS = [
+	'AGENTS.md',
+	'CHANGELOG.md',
+	'CLAUDE.md',
+	'README.md',
+	'docs/index.md',
+	'docs/initialization.md',
+];
 
 module.exports = {
 	kind: 'theme',
@@ -176,20 +191,23 @@ module.exports = {
 		],
 	},
 
-	// Starter-only files removed after setup.
-	cleanup: {
-		targets: [
-			'.github/copilot-instructions.md',
-			'.github/prompts',
-			'.github/instructions',
-			'languages',
-			...(firstSetup ? STARTER_REPO_FILES : []),
-			// The starter's release workflow. Safe on every run: a project's own
-			// release-please files never use these paths.
-			'.github/release-starter',
-			'.github/workflows/release-starter.yml',
-		],
-	},
+	// The engine runs this on first setup only. Setup deletes `project-docs/`, so a
+	// theme that lost its `.wp-scaffold.json` skips it too and keeps its own files.
+	cleanup: fs.existsSync(path.join(__dirname, '../project-docs'))
+		? {
+				replace: PROJECT_DOCS.map((file) => ({
+					from: `project-docs/${file}`,
+					to: file,
+				})),
+				unset: [
+					{
+						file: 'package.json',
+						keys: ['homepage', 'repository', 'bugs'],
+					},
+				],
+				targets: ['project-docs', ...STARTER_FILES],
+			}
+		: {},
 
 	docsUrl: 'https://github.com/rtCamp/theme-elementary/blob/main/README.md',
 	repoUrl: 'https://github.com/rtCamp/theme-elementary',
