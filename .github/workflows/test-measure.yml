@@ -27,6 +27,8 @@ jobs:
       # The defaults add Jest's --ci and --cacheDirectory, which Vitest rejects.
       test-js-command: npm run test:js
       test-js-cache: false
+      # The default, ^2, doesn't count .jsx and .mjs files as JS, so CI would skip them.
+      wp-tooling-ref: ^3.0.0
 
       # Optional wp-ci inputs at their upstream defaults. Uncomment to change.
       # skip: ''                # lint-css,lint-js,lint-php,test-js,test-php,build,build-artifact,a11y
