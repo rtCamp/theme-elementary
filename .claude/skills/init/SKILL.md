@@ -78,9 +78,10 @@ npm run init -- --features=hmr --yes        # exact enabled set (empty = none)
 ### 7. After init
 - Tailwind enabled → it added `src/css/frontend/tailwind.css` + `postcss.config.js` and pinned `@rtcamp/tailwind-config`; developer runs `npm install` (the feature changes declarations; it does not install packages).
 - `composer dump-autoload` runs during setup when `composer.json` is present.
-- Trust the engine's own output to verify (it reports the removed sets, drops their `Main::CLASSES` lines and tests, and regenerates the autoloader). To confirm a symbol or reference, run a single `graphify query`/`affected` against the graph - never grep `Main.php`/`inc/` to check removal.
+- Trust the engine's own output to verify (it reports the removed sets, drops their `Main::CLASSES` lines and tests, and regenerates the autoloader). To confirm a symbol or reference, run a single `graphify query`/`affected` against the graph if the project has one - never grep `Main.php`/`inc/` to check removal.
 - If you hand-edited PHP and are NOT handing off to scaffold (e.g. a manage-mode dangling `Main::CLASSES` cleanup), run `composer phpcs` on the change and fix it. When a brief follows (step 8), leave the phpcs/PHPStan/test gates to the scaffold skill - init does not run them.
-- **Refresh the LOCAL graph** with `graphify update .` (theme slice, tree-sitter, no API, seconds). The committed `graphify-out/graph.json` is a maintained baseline; your local refresh keeps queries accurate after a rename. If graphify is not installed, say so in one line; do not block.
+- After first setup, read `AGENTS.md` again, because setup replaced it with the theme's version.
+- If the project has `graphify-out/graph.json`, **refresh the LOCAL graph** with `graphify update .` (theme slice, tree-sitter, no API, seconds). The committed `graphify-out/graph.json` is a maintained baseline; your local refresh keeps queries accurate after a rename. If graphify is not installed, say so in one line; do not block.
 - Report: new identity, example sets removed/kept, features toggled, outstanding developer actions.
 
 ### 8. Implement the brief by handing off to scaffold (setup only, when features were described)
@@ -117,10 +118,10 @@ Add later → scaffold skill / `npx wp-tooling add <category>/<slug>` (writes th
 - Package managers and init only with consent. Step 2 describes the normal dependency installation; feature dependency updates require consent too.
 - Never run a destructive init without confirming resolved values, on a clean tree. Non-interactive setup with `--yes` skips optional Git initialization.
 - Never commit, push, open PRs, or edit `.wp-scaffold.json` by hand.
-- Never invent flags. Supported: `--name`, `--version`, `--yes`, `--keep-examples`, `--remove-examples[=...]`, `--features`, `--enable`, `--disable`, `--reinit`, `--list` (optionally `--json`), `--clean`, `--help`. Run `npm run init -- --help` if unsure.
+- Never invent flags. Supported: `--name`, `--version`, `--yes`, `--keep-examples`, `--remove-examples[=...]`, `--features`, `--enable`, `--disable`, `--reinit`, `--list` (optionally `--json`), `--help`. Run `npm run init -- --help` if unsure.
 
 ## Reference
 - Engine: `@rtcamp/wp-tooling/init` (via `bin/init.js`). Capability map: `bin/scaffold.config.js`.
 - Conventions renamed into: `AGENTS.md`, `.github/instructions/structure.instructions.md`.
 - Local setup / features: `README.md`, `DEVELOPMENT.md`, `docs/hmr.md`, `docs/tailwind.md`, `docs/asset-building-process.md`.
-- Graphify policy: `AGENTS.md`.
+- Graphify policy (starter only): `AGENTS.md`.

@@ -50,7 +50,7 @@ Result: `{ scaffolds: [{ id, slug, category, kind, origin, counts }, ...] }`. Pi
 
 **Reuse `/init`'s findings if it handed off to you in this session.** When `/init` chained here, you already established the resolved identity and conventions while running init - root namespace, base path (`inc/`), tests namespace + path (`<Root>\Tests` -> `tests/php/`), text domain, and constant prefix. They are facts you set, not guesses: reuse them and SKIP the `composer.json` / `style.css` / `Main.php` reads below that only recover them. You still read a sample implementation for the registration pattern (next paragraph); sample it from a remaining example under `inc/Modules/` or from the framework abstract for the kind (`vendor/rtcamp/wp-primitives/inc/Contracts/Abstracts/Abstract<Kind>.php`); do not guess.
 
-**The graph saves tokens for orientation only; read the file for any data you copy.** This repo commits a queryable graph (`graphify-out/graph.json`). Use it to LOCATE things cheaply so you open fewer files: which classes implement a kind, what references a symbol, the path between two classes - `graphify query "..."`, `graphify explain "<Class>"`, `graphify affected "<Class>"`, `graphify path "A" "B"`. The graph is structural (not the full source), so it is NOT a source of truth for the patterns you act on. For registration shape, exact namespace, how `Main::CLASSES` lists classes, and wiring location, **read the actual file** - 100% accuracy beats a few saved tokens. (If you or init changed code this session, refresh the local slice first with `graphify update .`, seconds - AGENTS.md graphify policy.)
+**The graph saves tokens for orientation only; read the file for any data you copy.** The starter commits a queryable graph (`graphify-out/graph.json`); skip the `graphify` steps in a theme without one. Use it to LOCATE things cheaply so you open fewer files: which classes implement a kind, what references a symbol, the path between two classes - `graphify query "..."`, `graphify explain "<Class>"`, `graphify affected "<Class>"`, `graphify path "A" "B"`. The graph is structural (not the full source), so it is NOT a source of truth for the patterns you act on. For registration shape, exact namespace, how `Main::CLASSES` lists classes, and wiring location, **read the actual file** - 100% accuracy beats a few saved tokens. (If you or init changed code this session, refresh the local slice first with `graphify update .`, seconds - AGENTS.md graphify policy.)
 
 Read, in order (use the graph to find them fast; read the files for their contents):
 
@@ -152,7 +152,7 @@ For each `{ targetFile, anchor, snippet, description }`:
 
 Tests come before implementation. No exceptions. If the developer says "skip tests", explain the policy and decline.
 
-For block scaffolds, surface a developer action before testing: "run `npm run build` so the editor can read the compiled block." Do not run it yourself.
+For block scaffolds, surface a developer action before testing: "run `npm run build:dev` so the editor can read the compiled block." Do not run it yourself.
 
 | Step | Action |
 |---|---|
@@ -169,7 +169,7 @@ Frameworks per kind:
 | Kind | Framework |
 |---|---|
 | `wp/shortcode`, `wp/settings-page`, `wp/admin-page`, `wp/registrable` (and companion-plugin `wp/cpt`/`wp/taxonomy`/`wp/cron`/`wp/cli`/`wp/rest`) | PHPUnit |
-| `wp/block-dynamic` | Jest (edit.js) + PHPUnit (render method) |
+| `wp/block-dynamic` | Jest (edit.jsx) + PHPUnit (render method) |
 | `block/interactive` | Jest + Playwright |
 | `ci/*` | actionlint + yaml-parse |
 
@@ -187,7 +187,7 @@ Escalation report format: **what you tried, what you observed, what's blocking, 
 
 ### 9. Refresh the graph, then report
 
-Once green, refresh the LOCAL graph so it reflects the new artifacts (and any later query stays accurate): `graphify update .` (tree-sitter, seconds; AGENTS.md graphify policy).
+Once green, if the project has `graphify-out/graph.json`, refresh the LOCAL graph so it reflects the new artifacts (and any later query stays accurate): `graphify update .` (tree-sitter, seconds; AGENTS.md graphify policy).
 
 Then report:
 
@@ -227,7 +227,7 @@ Then report:
 - Never lower assertion strength to make a test pass (`assertTrue(true)`, widened types).
 - Never delete or skip a test the developer would expect to pass.
 - Never leave `markTestIncomplete`, `markTestSkipped`, or `@todo` in committed state.
-- Never run `composer require`, `npm install`, `npm run build`, or any write-side CLI without explicit consent.
+- Never run `composer require`, `npm install`, `npm run build:*`, or any write-side CLI without explicit consent.
 - Never read, write, log, or transmit secret values.
 - Never edit branch protection, repo settings, webhooks, or any GitHub admin surface.
 - Never apply wiring without showing the diff and getting consent.

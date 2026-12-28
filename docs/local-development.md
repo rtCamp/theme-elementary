@@ -1,12 +1,12 @@
 # Local development
 
-This guide covers day-to-day work on an initialized theme: running WordPress locally, editing source and seeing the result, checking a change, and building for delivery. Start here after [initialization](initialization.md). Commands run from the theme directory; examples assume the folder is `acme-blog`.
+This guide covers day-to-day work on an initialized theme: running WordPress locally, editing source and seeing the result, checking a change, and building for delivery. Start here after [initialization](initialization.md). Commands run from the theme directory; examples assume the folder is `elementary-theme`.
 
 ## Start and stop WordPress
 
 ```bash
 npm run wp-env start
-npm run wp-env run cli -- wp theme activate acme-blog
+npm run wp-env run cli -- wp theme activate elementary-theme
 ```
 
 The development site is `http://localhost:5890`. PHP tests use a separate environment, defined in `.wp-env.tests.json`, on `http://localhost:5891` with its own database; `npm run test:php` starts it when needed. Activation uses the mounted **folder name**, not the theme display name or text domain. When you finish, stop the environments with:
@@ -75,7 +75,7 @@ npm run test:js -- --runInBand --watch=false tests/js/webpack-config.test.js
 Use PHP compatible with the project's installed checks (PHP 8.2 is the wp-env baseline). To run PHPCS in that container instead:
 
 ```bash
-npm run wp-env -- run cli --env-cwd=/var/www/html/wp-content/themes/acme-blog -- vendor/bin/phpcs
+npm run wp-env -- run cli --env-cwd=/var/www/html/wp-content/themes/elementary-theme -- vendor/bin/phpcs
 ```
 
 The theme's PHP test command runs inside the test environment's `cli` container. Its pretest hook starts that environment unless it is already up with its database ready, and installs Composer dependencies there without scripts when `composer.lock` is newer than `vendor/autoload.php` or `vendor/bin/phpunit` is missing. A running environment is reused as it is, so restart it with `npm run wp-env -- start --config=.wp-env.tests.json` after editing `.wp-env.tests.json`. The test environment has `WP_DEBUG` on, which the logger tests need.
@@ -87,10 +87,10 @@ npm run test:php
 For a focused PHP test:
 
 ```bash
-npm run wp-env -- run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/acme-blog -- vendor/bin/phpunit --filter AuthorBioTest
+npm run wp-env -- run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/elementary-theme -- vendor/bin/phpunit --filter AuthorBioTest
 ```
 
-Use the relevant test name if the example was removed. Keep smoke projects outside this repository so Jest does not discover another project's tests. Use the explicit commands above for a terminating review check; aggregate-script details belong in [maintenance](internal/maintenance.md#checks).
+Use the relevant test name if the example was removed.
 
 ## Build for delivery
 
@@ -98,7 +98,7 @@ Use the relevant test name if the example was removed. Keep smoke projects outsi
 npm run build:prod
 ```
 
-Verify `assets/build/` contains the CSS, JavaScript, metadata, and any custom blocks needed by the theme. The directory is gitignored: commit source and build configuration, not the build output itself, and make sure your deployment process runs this build (or an equivalent) before the theme goes live. This starter theme does not define your project's deployment pipeline — that decision is yours.
+Verify `assets/build/` contains the CSS, JavaScript, metadata, and any custom blocks needed by the theme. The directory is gitignored: commit source and build configuration, not the build output itself, and make sure your deployment process runs this build (or an equivalent) before the theme goes live. The theme does not define a deployment pipeline.
 
 Review visible behavior and checks before feature integration; make a separate feature commit when that checkpoint is useful for your workflow.
 

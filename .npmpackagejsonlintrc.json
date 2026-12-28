@@ -1,0 +1,8 @@
+{
+	"extends": "@wordpress/npm-package-json-lint-config",
+	"rules": {
+		"require-bugs": "off",
+		"require-homepage": "off",
+		"require-repository": "off"
+	}
+}
