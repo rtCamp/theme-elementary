@@ -36,7 +36,7 @@ Options:
   --features=a,b            Set the exact enabled feature set (e.g. hmr,tailwind).
   --enable=a / --disable=b  Toggle a single feature.
   --list [--json]           Show example set / feature status, then exit.
-  --reinit / --clean        Re-run / reset helpers.
+  --reinit                  Run setup again, without example removal or cleanup.
   --help, -h                Show this help.`
 	);
 	process.exit(0);

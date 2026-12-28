@@ -28,7 +28,7 @@
 		"@eslint-community/eslint-plugin-eslint-comments": "4.8.1",
 		"@rtcamp/eslint-config": "^2.0.0",
 		"@rtcamp/stylelint-config": "^2.0.0",
-		"@rtcamp/wp-tooling": "^2.0.0",
+		"@rtcamp/wp-tooling": "^3.0.0",
 		"@testing-library/dom": "10.4.2",
 		"@testing-library/jest-dom": "7.0.1",
 		"@testing-library/react": "16.3.3",

@@ -1,4 +1,4 @@
-# Copilot instructions — Theme Elementary
+# Copilot instructions — Elementary Theme
 
 A custom WordPress **block theme** (PHP 8.2+) built on `rtcamp/wp-primitives` (`rtCamp\WPPrimitives`, installed in gitignored `vendor/`: not visible at review).
 

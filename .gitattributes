@@ -1,7 +1,9 @@
-# Starter-only files, kept out of the Packagist archive `composer create-project`
-# installs. `npm run init` removes the same files from a git clone (cleanup.targets
-# in bin/scaffold.config.js); keep the two lists in step.
+# Starter-only files left out of the `composer create-project` archive. Each one
+# also belongs in STARTER_FILES in bin/scaffold.config.js, so that init removes it
+# from a git clone. Don't add a file that the docs link to: they need it until setup.
 /.gitattributes                     export-ignore
+/.claude/skills/scaffold/evals      export-ignore
+/.claude/skills/setup/evals         export-ignore
 /.github/CODEOWNERS                 export-ignore
 /.github/ISSUE_TEMPLATE/bug.yml     export-ignore
 /.github/ISSUE_TEMPLATE/config.yml  export-ignore

@@ -18,7 +18,7 @@ The theme has a small set of locations with distinct responsibilities:
 | `templates/`, `parts/`, `patterns/`, `styles/`, `theme.json` | Block-theme markup and configuration. |
 | `vendor/` | Framework code, Composer-managed. Do not edit — `composer install` overwrites it; changes belong in the framework repository. |
 
-After initialization, read the `autoload.psr-4` entry in `composer.json` before creating a namespace. The starter uses `rtCamp\Theme\Elementary\`; an Acme Blog project uses `rtCamp\Theme\Acme_Blog\` and maps it to `inc/`. Keep directory segments and class names aligned with that mapping, and do not use `classmap` autoloading for namespaced classes — it works against this PSR-4 mapping. Keep the working tree clean enough to review the generated changes, and install dependencies before adding a class:
+After initialization, read the `autoload.psr-4` entry in `composer.json` before creating a namespace. This theme maps `rtCamp\Theme\Elementary\` to `inc/`; the Acme Blog examples use `rtCamp\Theme\Acme_Blog\`. Keep directory segments and class names aligned with that mapping, and do not use `classmap` autoloading for namespaced classes — it works against this PSR-4 mapping. Keep the working tree clean enough to review the generated changes, and install dependencies before adding a class:
 
 ```bash
 composer install
@@ -253,4 +253,4 @@ Check the failure at the first boundary that can explain it:
 | Companion content type is absent | Confirm the plugin is active, the concrete class is returned by its owning module's `get_classes()`, and `Main::CLASSES` contains that module. Run `wp post-type list` or `wp taxonomy list` again. |
 | Composer dependencies aren't installed | Not a hard crash — `inc/Autoloader.php` shows an admin notice instead of fataling; run `composer install` and reload. |
 
-Finish a change with the full checks and browser review in [Local development](docs/local-development.md#check-a-change). Keep the detailed framework API in its upstream documentation and use the [feature catalogue](docs/features.md) to see what this starter already supplies.
+Finish a change with the full checks and browser review in [Local development](docs/local-development.md#check-a-change). Keep the detailed framework API in its upstream documentation and use the [feature catalogue](docs/features.md) to see what the theme already supplies.
