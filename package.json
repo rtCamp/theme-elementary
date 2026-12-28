@@ -86,7 +86,7 @@
 		"prepot": "npm run build:prod",
 		"pot": "wp-env run cli --env-cwd=/var/www/html/wp-content/themes/${PWD##*/} composer run pot",
 		"prepare": "npm run sync-ai",
-		"pretest:php": "(wp-env run --config=.wp-env.tests.json cli wp core is-installed >/dev/null 2>&1 || wp-env start --config=.wp-env.tests.json) && ([ vendor/autoload.php -nt composer.lock ] && [ -x vendor/bin/phpunit ] || wp-env run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/${PWD##*/} -- sh -c 'composer install --no-interaction --no-scripts && touch vendor/autoload.php')",
+		"pretest:php": "(wp-env run --config=.wp-env.tests.json cli wp core is-installed >/dev/null 2>&1 || wp-env start --config=.wp-env.tests.json) && ([ vendor/autoload.php -nt composer.lock ] && [ -x vendor/bin/phpunit ] || wp-env run --config=.wp-env.tests.json cli --env-cwd=/var/www/html/wp-content/themes/${PWD##*/} -- sh -c 'composer install --no-interaction --no-scripts && composer prefix-namespaces && touch vendor/autoload.php')",
 		"start": "npm-run-all --parallel start:assets start:blocks",
 		"start:assets": "wp-scripts start  --experimental-modules --config webpack.config.js",
 		"start:blocks": "wp-scripts start --hot --experimental-modules --config ./webpack.blocks.config.js --webpack-src-dir=./src/blocks/ --output-path=./assets/build/blocks/",
