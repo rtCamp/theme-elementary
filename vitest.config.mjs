@@ -12,11 +12,16 @@ const DOM_TESTS = `{src,tests/js}/**/*.jsdom.test.${EXT}`;
 // Vite parses JSX only in .jsx and .tsx files.
 export default defineConfig({
 	plugins: [react()],
+	// A second copy can't unlock what the first one locked.
+	resolve: { dedupe: ['@wordpress/private-apis', '@wordpress/hooks'] },
 	test: {
 		passWithNoTests: true,
 		restoreMocks: true,
 		// WordPress packages import JSON without the attribute Node requires.
-		server: { deps: { inline: [/@wordpress\//] } },
+		// Dependencies nested inside them can be CommonJS, which Vite can't inline.
+		server: {
+			deps: { inline: [/@wordpress\/[^/]+\/(?!node_modules\/)/] },
+		},
 		coverage: {
 			// Untested files report 0% instead of being left out.
 			include: [`src/**/*.${EXT}`],
