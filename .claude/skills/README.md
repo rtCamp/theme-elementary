@@ -13,8 +13,8 @@ Skills for AI assistants (Claude Code, Cursor, and any tool that reads the Claud
 
 ## Safety
 
-These skills are opinionated about safety and never: run a package manager or `npm run build` without consent; read, log, or transmit secret values; apply cross-file wiring without showing the diff and getting consent; or commit, push, or open PRs. `init` additionally never runs a destructive setup without confirming the resolved values against a clean working tree.
+These skills are opinionated about safety and never: run a package manager or a build (`npm run build:*`) without consent; read, log, or transmit secret values; apply cross-file wiring without showing the diff and getting consent; or commit, push, or open PRs. `init` additionally never runs a destructive setup without confirming the resolved values against a clean working tree.
 
 Dependency installation and `npm run init` require consent. The init skill uses the declared dependencies; Composer's install hook already runs npm. Sibling dependency checkouts are maintainer work. After file changes, refresh the local graph with `graphify update .` if the project has `graphify-out/graph.json`.
 
-First setup removes the starter's own files and replaces its docs with the theme's own; [Initialization](../../docs/initialization.md) lists them. The Copilot files under `.github`, the PR template, `dependabot.yml`, and the other workflows stay. `sync-ai` refreshes only the generated framework instructions. The Claude skills remain. Review these removals before personalizing a clone.
+First setup removes the starter's own files and replaces its docs with the theme's own. The Copilot files under `.github`, the PR template, `dependabot.yml`, and the other workflows stay. `sync-ai` refreshes only the generated framework instructions. The Claude skills remain. Review these removals before personalizing a clone.
