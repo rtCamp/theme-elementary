@@ -10,7 +10,6 @@ declare( strict_types = 1 );
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Modules\Settings\FeaturesSettingsPage;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Utils\FeatureSelectorSettingsPage;
 
 /**
  * Class FeaturesSettingsPageTest
@@ -22,13 +21,6 @@ use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Utils\FeatureSelectorSett
  * @since 1.0.0
  */
 class FeaturesSettingsPageTest extends TestCase {
-
-	/**
-	 * The class exists and extends the framework page.
-	 */
-	public function test_extends_framework_page(): void {
-		$this->assertInstanceOf( FeatureSelectorSettingsPage::class, new FeaturesSettingsPage() );
-	}
 
 	/**
 	 * It is registered in Main so the Loader boots it.

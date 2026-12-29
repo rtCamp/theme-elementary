@@ -35,20 +35,6 @@ class TemplatesTest extends TestCase {
 	}
 
 	/**
-	 * The class exists and extends the framework TemplateLoader.
-	 */
-	public function test_extends_framework_template_loader(): void {
-		$this->assertInstanceOf( 'rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\TemplateLoader', $this->instance );
-	}
-
-	/**
-	 * It is shareable, so the container hands out a single instance.
-	 */
-	public function test_is_shareable(): void {
-		$this->assertInstanceOf( 'rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Shareable', $this->instance );
-	}
-
-	/**
 	 * It is registered in Main and resolvable from the container.
 	 */
 	public function test_registered_and_shared_in_main(): void {

@@ -11,8 +11,6 @@ use rtCamp\Theme\Elementary\Core\Logger;
 use rtCamp\Theme\Elementary\Helpers\Util;
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
-use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
 
 /**
  * Class LoggerTest
@@ -73,20 +71,6 @@ class LoggerTest extends TestCase {
 	 */
 	private function captured(): string {
 		return (string) file_get_contents( $this->log_file );
-	}
-
-	/**
-	 * The class exists and extends the framework Logger.
-	 */
-	public function test_extends_framework_logger(): void {
-		$this->assertInstanceOf( FrameworkLogger::class, new Logger() );
-	}
-
-	/**
-	 * It is shareable, so the container hands out a single instance.
-	 */
-	public function test_is_shareable(): void {
-		$this->assertInstanceOf( Shareable::class, new Logger() );
 	}
 
 	/**

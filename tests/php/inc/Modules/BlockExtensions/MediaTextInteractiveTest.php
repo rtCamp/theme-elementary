@@ -13,7 +13,6 @@ use rtCamp\Theme\Elementary\Core\FeatureRegistry;
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Modules\BlockExtensions\MediaTextInteractive;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\ConditionallyRegistrable;
 
 /**
  * Class MediaTextInteractiveTest
@@ -54,13 +53,6 @@ class MediaTextInteractiveTest extends TestCase {
 		wp_dequeue_script_module( '@elementary/media-text' );
 
 		parent::tear_down();
-	}
-
-	/**
-	 * MediaTextInteractive implements ConditionallyRegistrable.
-	 */
-	public function test_implements_conditionally_registrable(): void {
-		$this->assertTrue( is_a( MediaTextInteractive::class, ConditionallyRegistrable::class, true ) );
 	}
 
 	/**

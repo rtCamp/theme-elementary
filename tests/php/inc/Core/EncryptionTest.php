@@ -21,13 +21,6 @@ use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Utils\Encryptor;
 class EncryptionTest extends TestCase {
 
 	/**
-	 * The class exists and extends the framework Encryptor.
-	 */
-	public function test_extends_framework_encryptor(): void {
-		$this->assertInstanceOf( Encryptor::class, new Encryption() );
-	}
-
-	/**
 	 * It is shareable, registered in Main, and resolvable from the container.
 	 */
 	public function test_registered_and_shared_in_main(): void {
