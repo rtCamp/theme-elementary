@@ -44,10 +44,20 @@
 		"phpcs": "@php ./vendor/bin/phpcs",
 		"phpcs:fix": "@php ./vendor/bin/phpcbf",
 		"phpstan": "phpstan analyse --memory-limit=1G",
-		"prefix-namespaces": "@php bin/prefix-namespaces.php",
-		"post-autoload-dump": "@prefix-namespaces",
+		"prefix-namespaces": [
+			"@php bin/download-strauss.php",
+			"@php tests/_output/strauss.phar",
+			"@php -r \"unlink( 'vendor/composer/autoload_aliases.php' );\"",
+			"@composer dump-autoload"
+		],
 		"post-install-cmd": [
+			"@prefix-namespaces",
 			"npm i"
+		],
+		"post-update-cmd": "@prefix-namespaces",
+		"post-autoload-dump": [
+			"@php bin/download-strauss.php",
+			"@php tests/_output/strauss.phar include-autoloader"
 		],
 		"pot": "wp i18n make-pot . ./languages/elementary-theme.pot --domain=elementary-theme --include=\"inc,patterns,assets/build,theme.json,styles\""
 	},
@@ -58,12 +68,16 @@
 			]
 		},
 		"strauss": {
-			"target_directory": "vendor",
+			"target_directory": "vendor-prefixed",
 			"namespace_prefix": "rtCamp\\Theme\\Elementary\\Vendor\\",
+			"classmap_prefix": "Elementary_Theme_Vendor_",
+			"constant_prefix": "ELEMENTARY_THEME_VENDOR_",
 			"packages": [
 				"rtcamp/wp-primitives"
 			],
-			"optimize_autoloader": false,
+			"update_call_sites": false,
+			"delete_vendor_packages": true,
+			"optimize_autoloader": true,
 			"include_modified_date": false,
 			"include_author": false
 		}

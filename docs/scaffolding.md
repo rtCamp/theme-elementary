@@ -43,8 +43,6 @@ Remove `--dry-run` to generate. Inspect:
 - `inc/Modules/Shortcodes/SiteName.php`
 - `tests/php/inc/Modules/Shortcodes/SiteNameTest.php`
 
-The templates import the framework as `rtCamp\WPPrimitives\...`, but this theme prefixes it with Strauss. In the generated files and `ai.wiring` snippets, change every `rtCamp\WPPrimitives\` reference that isn't already prefixed to `rtCamp\Theme\Acme_Blog\Vendor\rtCamp\WPPrimitives\` (your `extra.strauss.namespace_prefix` from `composer.json`, followed by `rtCamp\WPPrimitives\`). The unprefixed name does not autoload.
-
 The generic wiring output may point to a module file. For this theme, add this entry to the existing `Main::CLASSES` array in `inc/Main.php` instead:
 
 ```php

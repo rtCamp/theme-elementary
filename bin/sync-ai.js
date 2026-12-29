@@ -3,7 +3,7 @@
 /* eslint no-console: 0 */
 
 /**
- * Runs vendor/rtcamp/wp-primitives/bin/sync-ai-instructions.js with any
+ * Runs vendor-prefixed/rtcamp/wp-primitives/bin/sync-ai-instructions.js with any
  * arguments (e.g. `npm run sync-ai -- --check`), or skips it before
  * `composer install`.
  */
@@ -11,7 +11,8 @@
 const fs = require('fs');
 const { spawnSync } = require('child_process');
 
-const script = 'vendor/rtcamp/wp-primitives/bin/sync-ai-instructions.js';
+const script =
+	'vendor-prefixed/rtcamp/wp-primitives/bin/sync-ai-instructions.js';
 
 if (!fs.existsSync(script)) {
 	console.log(

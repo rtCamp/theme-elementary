@@ -1,6 +1,6 @@
 # AGENTS.md — Elementary Theme
 
-Tool-agnostic brief for AI coding agents (Claude Code, Copilot coding agent, Codex). A custom WordPress **block theme** built on `rtcamp/wp-primitives` (in `vendor/`).
+Tool-agnostic brief for AI coding agents (Claude Code, Copilot coding agent, Codex). A custom WordPress **block theme** built on `rtcamp/wp-primitives` (in `vendor-prefixed/`, prefixed by Strauss with `extra.strauss.namespace_prefix` from `composer.json`).
 
 ## Authoritative rules
 

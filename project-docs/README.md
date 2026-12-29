@@ -54,7 +54,7 @@ src/{blocks,components,css,js}/ # editable sources, built into assets/build/
 tests/{php,js}/             # PHPUnit and Vitest tests
 bin/                        # setup scripts
 docs/                       # developer guides
-vendor/rtcamp/wp-primitives/ # the framework, installed by Composer (never edit)
+vendor-prefixed/            # the framework, prefixed by Strauss (never edit)
 ```
 
 ## Credits

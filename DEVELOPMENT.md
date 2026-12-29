@@ -2,7 +2,7 @@
 
 This guide shows how to extend the theme by hand: where new code belongs, which framework base class to start from, and worked examples for adding a class, a post type, and a taxonomy. Use it after [initialization](docs/initialization.md). Run the commands from the theme directory (the directory containing `composer.json` and `package.json`). The examples use an initialized project named **Acme Blog**; replace its namespace and text domain with the values in your own `composer.json` and `style.css`.
 
-The theme sits on two layers: `vendor/rtcamp/wp-primitives/` is the upstream framework — reusable scaffolding (the loader and abstract base classes) installed as a Composer dependency — and `inc/` is everything theme-specific, extending those framework abstracts and registering theme services. The `vendor/` boundary is enforced by convention, not code: anything edited there is overwritten on the next `composer install`.
+The theme sits on two layers: `vendor-prefixed/rtcamp/wp-primitives/` is the upstream framework — reusable scaffolding (the loader and abstract base classes) installed as a Composer dependency — and `inc/` is everything theme-specific, extending those framework abstracts and registering theme services. The `vendor-prefixed/` boundary is enforced by convention, not code: anything edited there is overwritten on the next `composer install`.
 
 ## Before adding code
 
@@ -16,7 +16,7 @@ The theme has a small set of locations with distinct responsibilities:
 | `src/` | Editable JavaScript, CSS, component, and block sources. |
 | `assets/build/` | Generated asset output; never edit it by hand. |
 | `templates/`, `parts/`, `patterns/`, `styles/`, `theme.json` | Block-theme markup and configuration. |
-| `vendor/` | Framework code, Composer-managed. Do not edit — `composer install` overwrites it; changes belong in the framework repository. |
+| `vendor-prefixed/` | Framework code, copied from the Composer package and prefixed by Strauss. Do not edit — `composer install` overwrites it; changes belong in the framework repository. |
 
 After initialization, read the `autoload.psr-4` entry in `composer.json` before creating a namespace. This theme maps `rtCamp\Theme\Elementary\` to `inc/`; the Acme Blog examples use `rtCamp\Theme\Acme_Blog\`. Keep directory segments and class names aligned with that mapping, and do not use `classmap` autoloading for namespaced classes — it works against this PSR-4 mapping. Keep the working tree clean enough to review the generated changes, and install dependencies before adding a class:
 

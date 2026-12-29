@@ -18,6 +18,7 @@ export default [
 			'**/*.min.js',
 			'**/node_modules/**',
 			'**/vendor/**',
+			'vendor-prefixed/**',
 			'assets/build/**',
 			'coverage/**',
 			'tests/logs/**',
