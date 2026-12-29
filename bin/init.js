@@ -3,10 +3,8 @@
 /* eslint no-console: 0 */
 
 /**
- * Theme setup; thin wrapper that delegates to the shared init engine in
- * the @rtcamp/wp-tooling package, passing this theme's bin/scaffold.config.js.
- *
- * Requires `npm install`. Invoke with `npm run init`.
+ * Theme setup: runs the @rtcamp/wp-tooling init engine with
+ * bin/scaffold.config.js. Run `npm run init` after `npm install`.
  */
 
 /**
@@ -38,7 +36,7 @@ Options:
   --features=a,b            Set the exact enabled feature set (e.g. hmr,tailwind).
   --enable=a / --disable=b  Toggle a single feature.
   --list [--json]           Show example set / feature status, then exit.
-  --reinit / --clean        Re-run / reset helpers.
+  --reinit                  Run setup again, without example removal or cleanup.
   --help, -h                Show this help.`
 	);
 	process.exit(0);

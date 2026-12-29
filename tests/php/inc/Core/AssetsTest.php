@@ -94,10 +94,8 @@ class AssetsTest extends TestCase {
 	 * Registers styles and scripts under the prefixed handles.
 	 */
 	public function test_register_assets_uses_prefixed_handles(): void {
-		// AssetLoader::register_script()/register_style() only register a handle
-		// when the built file exists on disk. The PHP unit-test job runs without a
-		// front-end build, so write the minimal built files register_assets()
-		// reads (removed again in tear_down()).
+		// AssetLoader only registers a handle when its built file exists, and the
+		// PHP test job runs without a front-end build.
 		$this->write_build_asset( 'js/frontend/core-navigation.js' );
 		$this->write_build_asset( 'css/frontend/core-navigation.css' );
 		$this->write_build_asset( 'css/frontend/styles.css' );

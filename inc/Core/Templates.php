@@ -15,12 +15,8 @@ use rtCamp\WPPrimitives\TemplateLoader;
 /**
  * Class Templates
  *
- * The theme's template loader: ships PHP template parts a child theme can
- * override (child theme > parent theme). Extends the framework TemplateLoader
- * and is shared via the container, mirroring the Assets / Components loaders.
- * Because the theme's own parts already sit in the (parent) theme, the package
- * layer collapses into the theme override layer automatically. Render wrappers
- * live in Helpers\Util (Util::render_template() / Util::get_template()).
+ * Loads PHP template parts from template-parts/, which a child theme can
+ * override. Render them with Util::render_template() or Util::get_template().
  *
  * @since 1.0.0
  */

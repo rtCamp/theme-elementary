@@ -15,12 +15,10 @@ use rtCamp\WPPrimitives\Utils\Encryptor;
 /**
  * Class Encryption
  *
- * The theme's shared Encryptor. Extends the framework Encryptor and sources the
- * key via the key() seam from the ELEMENTARY_ENCRYPTION_KEY constant — define it
- * in wp-config.php before using encryption. There is deliberately no salt
- * fallback: an auth salt should not double as an encryption key, and rotating
- * WordPress salts must not invalidate encrypted data. Shared through the
- * container; call it through Helpers\Util (Util::encrypt() / Util::decrypt()).
+ * Reads the key from ELEMENTARY_ENCRYPTION_KEY (define it in wp-config.php).
+ * Without it, encrypt() and decrypt() throw. There is no salt fallback: a salt
+ * shouldn't double as a key, and rotating salts must not break encrypted data.
+ * Use it through Util::encrypt() and Util::decrypt().
  *
  * @since 1.0.0
  */

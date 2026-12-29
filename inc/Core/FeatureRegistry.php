@@ -15,9 +15,8 @@ use rtCamp\WPPrimitives\Utils\FeatureSelector;
 /**
  * Class FeatureRegistry
  *
- * The theme's shared feature-flag registry. Flags are registered into it by
- * each ThemeFeature subclass on construction, so the admin settings page
- * discovers them automatically without a central list.
+ * Each theme feature registers its flag here on construction, and the
+ * settings page lists whatever is registered.
  *
  * Shared option:      elementary_features  (one row; value is {flag_key => bool})
  * Override constants: ELEMENTARY_FEATURE_{FLAG}

@@ -46,9 +46,8 @@ Once the theme is running, here's where to go next:
 
 This theme ships AI-assisted setup and feature scaffolding, kept in step across assistants:
 
-- **Claude Code:** retained skills in [`.claude/skills/`](.claude/skills/) — `/init`, `/scaffold`, and `/setup`.
-- **GitHub Copilot:** `/init` and `/scaffold` prompts are available while setting up this source repository.
-  - Initialization removes the Copilot-specific files under `.github` (`copilot-instructions.md`, `prompts/`, `instructions/`) and the starter's own repository files, such as `CODEOWNERS`, the issue forms and `SECURITY.md`; the PR template and workflows stay.
+- **Claude Code:** skills in [`.claude/skills/`](.claude/skills/) — `/init`, `/scaffold`, and `/setup`.
+- **GitHub Copilot:** the `/init` and `/scaffold` prompts in [`.github/prompts/`](.github/prompts/).
 - A committed knowledge graph in [`graphify-out/`](graphify-out/) lets AI assistants query the codebase's structure instead of reading it all; see [docs/internal/knowledge-graph.md](docs/internal/knowledge-graph.md) for how it's built and kept current.
 
 Shared conventions for all assistants live in [AGENTS.md](AGENTS.md).
@@ -74,6 +73,7 @@ styles/                     # theme.json style variations
 theme.json  style.css       # theme config
 bin/                        # init and scaffold scripts
 tests/{js,php}/             # JS & PHP tests
+project-docs/               # README, docs and AI instructions that init gives the new theme
 vendor/rtcamp/wp-primitives/ # framework (Composer-managed; do not modify)
 ```
 

@@ -1,21 +1,24 @@
 /**
  * ESLint configuration.
  *
- * Extends @rtcamp/eslint-config (the shared rtCamp toolchain, which bundles the
- * WordPress ESLint plugin and the import/jsdoc/prettier rules) so this theme
- * lints identically to the plugin skeleton.
+ * Uses the shared `@rtcamp/eslint-config`.
  */
 import rtCampConfig from '@rtcamp/eslint-config';
 
 export default [
 	...rtCampConfig,
 	{
+		settings: {
+			// WP 6.9's `@wordpress/block-editor` has a broken `types` path, so fall back to `main`.
+			'import/resolver': { node: true },
+		},
+	},
+	{
 		ignores: [
 			'**/*.min.js',
 			'**/node_modules/**',
 			'**/vendor/**',
 			'assets/build/**',
-			// Jest coverage output (coverageDirectory in tests/js/jest.config.js).
 			'coverage/**',
 			'tests/logs/**',
 		],

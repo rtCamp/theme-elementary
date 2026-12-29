@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Add a dynamic Gutenberg block called pricing-table to my theme. The theme uses rtCamp\\Theme\\Elementary\\ -> inc/ PSR-4 autoload and wires classes directly into inc/Main.php Main::CLASSES (e.g. MediaTextInteractive::class). Blocks live at src/blocks/ and existing block.json names use the vendor prefix 'elementary' (elementary/hero, elementary/cta). Scaffold the pricing-table block following these conventions.",
-      "expected_output": "src/blocks/pricing-table/ created with block.json (name: elementary/pricing-table), edit.js, index.js, render.php, plus a Blocks PHP class under inc/Modules/Blocks/ (namespace rtCamp\\Theme\\Elementary\\Modules\\Blocks) and a PHPUnit test stub. The block class is wired into inc/Main.php Main::CLASSES with a matching use import (NOT into a per-kind module get_classes()). The vendor prefix 'elementary' is detected from an existing block.json. No npm install or wp-scripts build executed.",
+      "expected_output": "src/blocks/pricing-table/ created with block.json (name: elementary/pricing-table), edit.jsx, index.js, plus a Blocks PHP class under inc/Modules/Blocks/ (namespace rtCamp\\Theme\\Elementary\\Modules\\Blocks) and a PHPUnit test stub. The block class is wired into inc/Main.php Main::CLASSES with a matching use import (NOT into a per-kind module get_classes()). The vendor prefix 'elementary' is detected from an existing block.json. No npm install or wp-scripts build executed.",
       "files": [],
       "expectations": [
         "The skill picks the wp/block-dynamic scaffold (not a guess across multiple candidates).",
@@ -12,7 +12,7 @@
         "The skill introspects an existing src/blocks/*/block.json to confirm the 'elementary' vendor prefix and the src/blocks/ source directory.",
         "The engine invocation passes this theme's conventions (--namespace=rtCamp\\Theme\\Elementary\\Modules\\Blocks, --base_path=inc/Modules/Blocks, --tests_namespace=rtCamp\\Theme\\Elementary\\Tests, --tests_path=tests/php), not the engine defaults.",
         "The generated block.json name is 'elementary/pricing-table' (not 'wp-tooling/pricing-table' or unprefixed 'pricing-table').",
-        "The engine writes block.json, edit.js, index.js, render.php, the Blocks PHP class, and a PHPUnit test stub.",
+        "The engine writes block.json, edit.jsx, index.js, the Blocks PHP class, and a PHPUnit test stub.",
         "The wiring inserts the block class ::class line into inc/Main.php Main::CLASSES plus its use import, NOT into a per-kind module file or get_classes() array.",
         "Wiring is shown with an explicit consent prompt before applying.",
         "The skill does NOT run npm install or wp-scripts build."

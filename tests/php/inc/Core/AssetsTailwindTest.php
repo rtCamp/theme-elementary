@@ -14,8 +14,7 @@ use rtCamp\Theme\Elementary\Tests\TestCase;
  * Class AssetsTailwindTest
  *
  * Tailwind is off by default; the elementary_theme_tailwind_enabled filter
- * (wrapping the ELEMENTARY_THEME_ENABLE_TAILWIND constant, resolved at enqueue
- * time) turns it on or off. These cover the enqueue gating behaviour.
+ * turns it on or off at enqueue time.
  *
  * @since 1.0.0
  */
@@ -50,9 +49,7 @@ class AssetsTailwindTest extends TestCase {
 
 		$this->instance = new Assets();
 
-		// Stand in for the build output: the asset meta isn't present in the test
-		// environment, so register the handle directly. This lets the assertions
-		// exercise the enqueue gating rather than the framework's asset resolution.
+		// Tests have no build output, so register the handle directly.
 		wp_register_style( self::TAILWIND_HANDLE, 'https://example.org/tailwind.css', [], '1.0.0' );
 	}
 
@@ -76,9 +73,8 @@ class AssetsTailwindTest extends TestCase {
 	}
 
 	/**
-	 * The filter enables Tailwind and the style is enqueued. The filter is added
-	 * after the instance is constructed, proving the flag is resolved at enqueue
-	 * time rather than once in the constructor.
+	 * A filter added after construction still enables Tailwind, so the flag is
+	 * read at enqueue time.
 	 */
 	public function test_enqueued_when_filter_enables(): void {
 		add_filter( self::TAILWIND_FILTER, '__return_true' );

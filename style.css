@@ -3,7 +3,7 @@
  *
  * Theme Name:        Elementary Theme
  * Theme URI:         https://rtcamp.com/
- * Description:       A modern starter theme for developing Full Site Editing (FSE) block-based WordPress themes with comprehensive developer tools and best practices.
+ * Description:       Elementary Theme block theme, built on rtCamp theme-elementary.
  * x-release-please-start-version
  * Version:           2.0.1
  * x-release-please-end
@@ -12,8 +12,8 @@
  * Tags:              fse
  * Text Domain:       elementary-theme
  * Domain Path:       /languages
- * Tested up to:      7.0
- * Requires at least: 6.6
+ * Tested up to:      7.2
+ * Requires at least: 6.9
  * Requires PHP:      8.2
  * License:           GNU General Public License v2 or later
  * License URI:       http://www.gnu.org/licenses/gpl-2.0.html

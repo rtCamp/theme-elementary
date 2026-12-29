@@ -84,7 +84,7 @@ class MediaTextInteractiveTest extends TestCase {
 	}
 
 	/**
-	 * The feature self-registers its flag with a description for Settings → Features.
+	 * The feature self-registers its flag with a description for Settings > Features.
 	 */
 	public function test_feature_flag_is_registered_and_described(): void {
 		$registry = Main::get_instance()->get_shared( FeatureRegistry::class );

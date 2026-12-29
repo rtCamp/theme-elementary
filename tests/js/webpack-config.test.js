@@ -1,29 +1,20 @@
 /**
  * External dependencies
  */
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-jest.mock('@wordpress/scripts/config/webpack.config', () => [
-	{
-		optimization: {
-			minimizer: [],
-			splitChunks: {},
-		},
-		plugins: [],
-		module: { rules: [] },
-	},
-	{
-		output: {},
-	},
-]);
+/**
+ * Internal dependencies
+ */
+import webpackConfig from '../../webpack.config.js';
 
-const {
-	getComponentEntries,
-	readAllFileEntries,
-	toPort,
-} = require('../../webpack.config');
+// What `--experimental-modules` sets, so wp-scripts exports the config pair.
+vi.hoisted(() => vi.stubEnv('WP_EXPERIMENTAL_MODULES', 'true'));
+
+const { getComponentEntries, readAllFileEntries, toPort } = webpackConfig;
 
 /**
  * Create a file (and its parent directories) under a base directory.
@@ -113,7 +104,6 @@ describe('readAllFileEntries', () => {
 
 	afterEach(() => {
 		fs.rmSync(tmpDir, { recursive: true, force: true });
-		jest.restoreAllMocks();
 	});
 
 	it('returns no entries for a missing directory', () => {
@@ -152,7 +142,7 @@ describe('readAllFileEntries', () => {
 	});
 
 	it('keeps the first file when two resolve to the same entry and warns', () => {
-		const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+		const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
 		touch(tmpDir, 'frontend/dup.js');
 		touch(tmpDir, 'frontend/dup.ts');
 
@@ -186,7 +176,7 @@ describe('toPort', () => {
 		['8888foo'],
 		['30.5'],
 		['0x10'],
-	])('falls back for %p', (value) => {
+	])('falls back for %j', (value) => {
 		expect(toPort(value, 3001)).toBe(3001);
 	});
 });

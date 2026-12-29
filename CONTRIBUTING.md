@@ -25,6 +25,7 @@ Run the relevant focused tests and lint commands in [Local development](docs/loc
 
 - [ ] The relevant focused tests and lint commands pass.
 - [ ] New/changed behavior is covered by tests.
+- [ ] A changed file that has a version in [`project-docs/`](project-docs/) has that version updated too. New themes get it instead of the starter's (see [project docs](docs/internal/maintenance.md#project-docs)).
 - [ ] Commits follow [Conventional Commits](https://www.conventionalcommits.org/), and so does the PR title: pull requests are squash-merged, and the title becomes the commit on `main`.
 
 ## License

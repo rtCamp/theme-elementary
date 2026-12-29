@@ -73,7 +73,7 @@ Keep the generated method signature. Add a plain-title case, complete the test d
 
 ## AI route
 
-In an assistant supporting the retained Claude skill, request:
+In Claude Code or GitHub Copilot, request:
 
 ```text
 /scaffold Add an acme_blog_site_name shortcode to Acme Blog that returns the
@@ -84,7 +84,7 @@ Test registration, a plain title, and a title containing an ampersand.
 
 The assistant confirms conventions and asks you to approve the test checklist before generating. It shows the wiring diff and waits for your consent before applying it, then runs failing behavior tests and implements the feature. It then runs the project's quality gates, fixing what it can — see [Code consistency and standards](#code-consistency-and-standards) below. Installation/build actions also need your consent. Check the actual diff and test results; a generated stub alone is not a finished feature.
 
-Copilot prompts are available in the starter before cleanup. For their retention behavior, see [Initialization](initialization.md#cli-or-ai). You do not need to run the CLI route as well as the AI route.
+GitHub Copilot has the same `/scaffold` as a prompt. You do not need to run the CLI route as well as the AI route.
 
 ## Code consistency and standards
 

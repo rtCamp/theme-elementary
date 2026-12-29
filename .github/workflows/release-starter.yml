@@ -1,15 +1,12 @@
 name: Release (starter)
 
-# release-please reads the Conventional Commit subjects squash-merged to main and keeps one
-# release pull request open that bumps the version and writes CHANGELOG.md. Merging that pull
-# request tags vX.Y.Z on main and publishes the GitHub release with the changelog entry as notes.
+# release-please keeps a release PR open from the Conventional Commits on main. Merging it
+# tags vX.Y.Z and publishes the GitHub release.
 #
-# The release pull request is opened with GITHUB_TOKEN, so GitHub starts no workflow runs on it
-# (no tests, no PR title check). That is why neither check is a required status check. Switching
-# the token below to a GitHub App token would give the release pull request its CI runs.
+# The release PR is opened with GITHUB_TOKEN, so neither the tests nor the PR title check
+# run on it, and neither can be required. A GitHub App token below would give it CI runs.
 #
-# This file releases the starter itself, from the config and manifest in .github/release-starter/.
-# Init cleanup removes all of them, so projects made from the starter don't inherit them.
+# Releases the starter itself. Init removes this file and .github/release-starter/.
 
 on:
   push:

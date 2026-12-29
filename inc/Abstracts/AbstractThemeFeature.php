@@ -17,8 +17,7 @@ use rtCamp\WPPrimitives\Utils\FeatureSelector;
 /**
  * Class AbstractThemeFeature
  *
- * Abstract base for all theme features. Wires AbstractFeature to the theme's
- * shared FeatureRegistry via Main::get_shared().
+ * Points AbstractFeature at the theme's shared FeatureRegistry.
  *
  * @since 1.0.0
  */

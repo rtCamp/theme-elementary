@@ -13,11 +13,8 @@ use rtCamp\Theme\Elementary\Tests\TestCase;
 /**
  * Class AssetsHmrTest
  *
- * Covers is_hmr_enabled() (the ENABLE_HMR master switch) and
- * is_browser_sync_disabled() (the independent DISABLE_BS override). Both read
- * the env file resolved by Assets::env_file_path(); the suite overrides that
- * seam to a throwaway temp file (one per test), so it never touches — or
- * depends on — the developer's real .env.local.
+ * Each test points Assets::env_file_path() at its own temp file, never the
+ * developer's real .env.local.
  *
  * @since 1.0.0
  */
@@ -106,8 +103,7 @@ class AssetsHmrTest extends TestCase {
 			}
 		};
 
-		// Private parent methods are invocable on the subclass instance;
-		// setAccessible() is a no-op (and deprecated) on PHP 8.1+, so it is omitted.
+		// No setAccessible(): it is a deprecated no-op on PHP 8.1+.
 		$ref = new \ReflectionMethod( Assets::class, $method );
 
 		return $ref->invoke( $assets );

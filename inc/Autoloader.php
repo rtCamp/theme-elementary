@@ -1,6 +1,6 @@
 <?php
 /**
- * Autoloader for PHP classes inside Theme Elementary.
+ * Autoloader for PHP classes inside Elementary Theme.
  *
  * Provides graceful failure if the Composer autoloader is missing.
  *

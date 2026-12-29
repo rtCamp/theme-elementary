@@ -9,8 +9,8 @@ on:
 # Merging uses GH_BOT_TOKEN, so the workflow GITHUB_TOKEN needs no scopes.
 permissions: {}
 
-# workflow_run events carry no head_ref, so group on the triggering run's branch.
-# One group per PR branch keeps a newer run from cancelling another PR's merge.
+# workflow_run has no head_ref, so group per triggering branch; otherwise one PR's
+# run would cancel another PR's merge.
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.workflow_run.head_branch }}
   cancel-in-progress: true
@@ -19,9 +19,7 @@ jobs:
   dependabot:
     name: Dependabot PR auto-merge
     runs-on: ubuntu-latest
-    # Only a green Test and Measure run, on a same-repository pull request,
-    # started by Dependabot itself. workflow_run fires on every completion,
-    # including failures, so the conclusion check is what keeps red bumps out.
+    # workflow_run fires on failed runs too, so the conclusion check keeps red bumps out.
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'pull_request' &&

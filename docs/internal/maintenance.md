@@ -16,15 +16,21 @@ Record `git rev-parse HEAD`, Node/PHP versions, the framework revision in `compo
 
 If an installation route or feature cannot be exercised, report the missing prerequisite and affected acceptance criterion. Do not describe an untested path as verified. A local dependency override is a separate integration test, not a substitute for the declared-dependency route. The init engine's own output reports what it renamed, removed, and toggled; treat that as the primary verification signal rather than diffing `inc/` by hand.
 
-### Cleanup checks
+### Project docs
 
-Check that the Copilot-specific `.github` files (`copilot-instructions.md`, `prompts/`, `instructions/`) and `languages` are removed, along with the starter's own repository files (`.gitattributes`, `.github/CODEOWNERS`, the bug and feature issue forms and their `config.yml`, `.github/labels.yml`, `SECURITY.md`) and its release workflow, config and manifest (`.github/workflows/release-starter.yml`, `.github/release-starter/`), while the other workflows and the PR template stay untouched. In a `composer create-project` copy, confirm those repository files were never there: `.gitattributes` export-ignores them, and its list must match `cleanup.targets` in `bin/scaffold.config.js`. Also confirm the init wrapper script is not removed by cleanup, and that `sync-ai` (see [initialization.md](../initialization.md#what-changes)) restores only generated framework instructions. Claude skills and documentation remain; Copilot prompts and theme-specific GitHub rules do not. Run POT generation separately to verify the language output can be recreated.
+First setup replaces the starter's README, changelog, `AGENTS.md`, docs index and init guide with versions written for the new theme, and removes the files that only maintain the starter. `cleanup` in `bin/scaffold.config.js` lists both. It runs on first setup only, so a later init can't touch a theme's own files.
 
-Check references in retained documentation and AI instructions. Use upstream source links for optional examples or starter-only files that cleanup may remove. Do not silently change the cleanup contract as part of a documentation correction.
+- `project-docs/` holds the new versions, at the path each one moves to. Its relative links work only from that path. It sits outside `bin/` and `.claude/`, which init skips when it fills in the theme's name.
+- Write `Elementary Theme` for the new theme's name, because init doesn't replace `Theme Elementary`. Link to the starter as `rtCamp/theme-elementary`, with a capital C, because init replaces the lowercase Composer package name.
+- To add a file, put it in `project-docs/` and list it in `PROJECT_DOCS`. To drop a starter-only file from new themes, list it in `STARTER_FILES`. If the starter doesn't need it before setup, also add it to `.gitattributes`.
+- Everything else ships as it is. A guide that stays, such as `docs/local-development.md`, must not link to a file that init removes.
+- A `##` section that `AGENTS.md` shares with its project version must have the same text in both.
+
+`tests/js/starter-files.test.js` sets up a throwaway copy with the real engine and checks all of this. CI runs it only when a JS or workflow file changes, so run `npm run test:js` yourself after editing docs.
 
 ## Checks
 
-Use the explicit commands in [Local development](../local-development.md#check-a-change). The current `npm test` wildcard includes `test:js:watch`; `lint:all` matches fix commands and its own aggregate. Do not use those aggregates as a terminating, read-only validation gate. Correcting them belongs in a separate script change.
+Use the explicit commands in [Local development](../local-development.md#check-a-change).
 
 Record pre-existing failures separately from regressions. Keep temporary smoke tests and logs out of the starter theme's committed test suite unless they cover a maintained behavior that belongs there.
 
@@ -34,7 +40,6 @@ Status recorded on **2026-09-15** for theme baseline `27860f1`, framework `v1.0.
 
 | Active procedure | Why it is needed | Retire when |
 | --- | --- | --- |
-| Run the explicit commands under [Checks](#checks). | The aggregate scripts include watch, fix, or recursive commands. | Both aggregates terminate and run only their intended checks without modifying files. |
 | Log diagnostics instead of displaying them when checking login. | Early feature-description translation notices can interrupt login headers. | Translation timing is fixed and login succeeds with diagnostics displayed. |
 
 ### Record validation results
@@ -71,7 +76,7 @@ When done, restore only the dependency source/constraint and local repository en
 
 ## Documentation publishing
 
-Markdown under `docs/` is rendered by the [shared documentation workflow](https://github.com/rtCamp/action-docusaurus-build/blob/codex/documentation-workflow/README.md). The root Development and Contributing guides remain GitHub pages linked from the site. No Docusaurus dependencies or generated site files belong in this theme.
+Markdown under `docs/` is rendered by the [shared documentation workflow](https://github.com/rtCamp/action-docusaurus-build/blob/codex/documentation-workflow/README.md). The root Development and Contributing guides remain GitHub pages linked from the site. No Docusaurus dependencies or generated site files belong in this theme. The workflow is starter-only: its build job runs only in `rtCamp/theme-elementary`, init removes the file on first setup, and `.gitattributes` export-ignores it, so generated themes never get it.
 
 The caller supplies the main sidebar order; Markdown needs no sidebar metadata. Advanced guides remain linked from the relevant task pages. Internal pages are reached through Contributing and are omitted from the main sidebar.
 
@@ -108,10 +113,8 @@ The graph is optional and may be stale. Verify exact behavior from current sourc
 
 Keep implementation follow-ups separate from documentation changes:
 
-- Aggregate test/lint commands need the correction described under [Checks](#checks).
 - Logger test setup and early feature-description translation need the corrections described under [Temporary validation procedures](#temporary-validation-procedures).
 - Enabling Tailwind exposes existing check assumptions: one PHP test expects it disabled, CSS lint rules reject Tailwind directives, and manifest lint requires dependency keys sorted after a feature adds them. Verify the default state and report optional-feature check failures separately; do not hide them by changing the application feature selection for a normal developer test run.
 - `webpack-dev-server` is pinned to 6.0.0 (`devDependencies`, plus an `overrides` entry pointing at it; the override alone would nest the pin under `@wordpress/scripts`, where `webpack-cli` cannot find it). 6.1.0's client compares the dev server's combined hash from the two `--experimental-modules` compilers strictly against the page's own hash, so the block editor reloads in a loop under `npm start`. Remove both lines once a release after 6.1.0 handles multi-compiler hashes, then check that an edit to a block's `edit.js` hot-applies without a reload.
-- Cleanup removes AI files still named in retained starter instructions; the intended downstream Copilot/AI retention contract needs a separate change.
 
 Record newly verified defects with their reproduction and affected revision in the review handoff. Missing upstream documentation belongs to that package; do not grow a duplicate manual here.

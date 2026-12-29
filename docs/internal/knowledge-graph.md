@@ -26,7 +26,7 @@ Or run the `/graphify` skill in Claude Code and ask in natural language.
 
 ## Refresh locally
 
-After renaming the theme or changing its structure:
+After changing the theme's structure:
 
 ```bash
 graphify update .

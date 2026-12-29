@@ -1,24 +1,23 @@
 {
 	"name": "rtcamp/theme-elementary",
-	"description": "A starter theme that facilitates a quick head start for developing new block-based themes along with a bunch of developer-friendly features.",
+	"description": "Elementary Theme block theme, built on rtCamp theme-elementary.",
 	"type": "wordpress-theme",
 	"homepage": "https://rtcamp.com/",
 	"license": "GPL-2.0-or-later",
 	"require": {
-		"php": ">=8.2",
-		"rtcamp/wp-primitives": "^2.1.0"
+		"php": "^8.2",
+		"rtcamp/wp-primitives": "^2.2.0"
 	},
 	"require-dev": {
-		"dealerdirect/phpcodesniffer-composer-installer": "1.2.1",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.2",
 		"php-stubs/wp-cli-stubs": "^2.12",
 		"phpstan/extension-installer": "^1.4",
-		"phpstan/phpstan": "^2.1",
-		"phpstan/phpstan-phpunit": "^2.0",
-		"phpunit/phpunit": "^9.5",
-		"rtcamp/wp-phpcs": "^1.0",
-		"rtcamp/wp-phpstan": "^1.0",
-		"wp-phpunit/wp-phpunit": "^7.1",
-		"yoast/phpunit-polyfills": "^3.0"
+		"phpstan/phpstan-phpunit": "^2.1",
+		"phpunit/phpunit": "^9.6",
+		"rtcamp/wp-phpcs": "^2.0",
+		"rtcamp/wp-phpstan": "^2.0",
+		"wp-phpunit/wp-phpunit": "^7.2",
+		"yoast/phpunit-polyfills": "^4.0"
 	},
 	"minimum-stability": "dev",
 	"prefer-stable": true,
@@ -48,7 +47,7 @@
 		"post-install-cmd": [
 			"npm i"
 		],
-		"pot": "wp i18n make-pot . ./languages/elementary-theme.pot --domain=elementary-theme --include=\"inc,patterns,assets/build/js\""
+		"pot": "wp i18n make-pot . ./languages/elementary-theme.pot --domain=elementary-theme --include=\"inc,patterns,assets/build,theme.json,styles\""
 	},
 	"extra": {
 		"phpstan/extension-installer": {

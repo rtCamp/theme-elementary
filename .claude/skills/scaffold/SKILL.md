@@ -50,7 +50,7 @@ Result: `{ scaffolds: [{ id, slug, category, kind, origin, counts }, ...] }`. Pi
 
 **Reuse `/init`'s findings if it handed off to you in this session.** When `/init` chained here, you already established the resolved identity and conventions while running init - root namespace, base path (`inc/`), tests namespace + path (`<Root>\Tests` -> `tests/php/`), text domain, and constant prefix. They are facts you set, not guesses: reuse them and SKIP the `composer.json` / `style.css` / `Main.php` reads below that only recover them. You still read a sample implementation for the registration pattern (next paragraph); sample it from a remaining example under `inc/Modules/` or from the framework abstract for the kind (`vendor/rtcamp/wp-primitives/inc/Contracts/Abstracts/Abstract<Kind>.php`); do not guess.
 
-**The graph saves tokens for orientation only; read the file for any data you copy.** This repo commits a queryable graph (`graphify-out/graph.json`). Use it to LOCATE things cheaply so you open fewer files: which classes implement a kind, what references a symbol, the path between two classes - `graphify query "..."`, `graphify explain "<Class>"`, `graphify affected "<Class>"`, `graphify path "A" "B"`. The graph is structural (not the full source), so it is NOT a source of truth for the patterns you act on. For registration shape, exact namespace, how `Main::CLASSES` lists classes, and wiring location, **read the actual file** - 100% accuracy beats a few saved tokens. (If you or init changed code this session, refresh the local slice first with `graphify update .`, seconds - AGENTS.md graphify policy.)
+**The graph saves tokens for orientation only; read the file for any data you copy.** The starter commits a queryable graph (`graphify-out/graph.json`); skip the `graphify` steps in a theme without one. Use it to LOCATE things cheaply so you open fewer files: which classes implement a kind, what references a symbol, the path between two classes - `graphify query "..."`, `graphify explain "<Class>"`, `graphify affected "<Class>"`, `graphify path "A" "B"`. The graph is structural (not the full source), so it is NOT a source of truth for the patterns you act on. For registration shape, exact namespace, how `Main::CLASSES` lists classes, and wiring location, **read the actual file** - 100% accuracy beats a few saved tokens. (If you or init changed code this session, refresh the local slice first with `graphify update .`, seconds - AGENTS.md graphify policy.)
 
 Read, in order (use the graph to find them fast; read the files for their contents):
 
@@ -152,7 +152,7 @@ For each `{ targetFile, anchor, snippet, description }`:
 
 Tests come before implementation. No exceptions. If the developer says "skip tests", explain the policy and decline.
 
-For block scaffolds, surface a developer action before testing: "run `npm run build` so the editor can read the compiled block." Do not run it yourself.
+For block scaffolds, surface a developer action before testing: "run `npm run build:dev` so the editor can read the compiled block." Do not run it yourself.
 
 | Step | Action |
 |---|---|
@@ -162,15 +162,15 @@ For block scaffolds, surface a developer action before testing: "run `npm run bu
 | D | Re-run. Confirm that one test passes. |
 | E | Loop B-D one test at a time. |
 | F | Once green, refactor; re-run. |
-| G | Final gates - all must pass: full PHPUnit suite (`npm run test:php`), full Jest suite if JS touched (`npm run test:js`), `composer phpcs:fix` (phpcbf), `composer phpcs` (phpcs), `composer phpstan` (PHPStan), `npm run lint:js`. **Run the PHP linters inside wp-env** - the host PHP may be newer than the pinned WPCS supports and will abort the sniffs (see Pilot environment). Never silence a real phpcs/phpstan finding with a blanket ignore; fix it, or escalate (§8). |
+| G | Final gates - all must pass: full PHPUnit suite (`npm run test:php`), full Vitest suite if JS touched (`npm run test:js`), `composer phpcs:fix` (phpcbf), `composer phpcs` (phpcs), `composer phpstan` (PHPStan), `npm run lint:js`. **Run the PHP linters inside wp-env** - the host PHP may be newer than the pinned WPCS supports and will abort the sniffs (see Pilot environment). Never silence a real phpcs/phpstan finding with a blanket ignore; fix it, or escalate (§8). |
 
 Frameworks per kind:
 
 | Kind | Framework |
 |---|---|
 | `wp/shortcode`, `wp/settings-page`, `wp/admin-page`, `wp/registrable` (and companion-plugin `wp/cpt`/`wp/taxonomy`/`wp/cron`/`wp/cli`/`wp/rest`) | PHPUnit |
-| `wp/block-dynamic` | Jest (edit.js) + PHPUnit (render method) |
-| `block/interactive` | Jest + Playwright |
+| `wp/block-dynamic` | Vitest + React Testing Library in `test/*.jsdom.test.jsx` + PHPUnit (render method) |
+| `wp/block-interactive` | Vitest + Playwright |
 | `ci/*` | actionlint + yaml-parse |
 
 ### 8. Escalate when stuck - do not guess
@@ -187,7 +187,7 @@ Escalation report format: **what you tried, what you observed, what's blocking, 
 
 ### 9. Refresh the graph, then report
 
-Once green, refresh the LOCAL graph so it reflects the new artifacts (and any later query stays accurate): `graphify update .` (tree-sitter, seconds; AGENTS.md graphify policy).
+Once green, if the project has `graphify-out/graph.json`, refresh the LOCAL graph so it reflects the new artifacts (and any later query stays accurate): `graphify update .` (tree-sitter, seconds; AGENTS.md graphify policy).
 
 Then report:
 
@@ -204,7 +204,7 @@ Then report:
 - **Run PHP linters inside wp-env (PHP 8.2).** The host PHP may be newer than the pinned `wp-coding-standards/wpcs` supports, which makes the sniffs throw deprecation errors and abort. Run e.g. `npx wp-env run cli --env-cwd=/var/www/html/wp-content/themes/$(basename "$PWD") -- vendor/bin/phpcs <files>` (PHPStan tolerates newer PHP, so `composer phpstan` is fine on the host).
 - If `wp-env start` reports a port already allocated, start on a free alternate: `WP_ENV_PORT=8890 npm run wp-env start`, or `WP_ENV_PORT=8891 npm run test:php` for the test environment (find a free port with `lsof -nP -iTCP:<port> -sTCP:LISTEN`). The theme's default ports are 5890 (dev, `.wp-env.json`) and 5891 (tests, `.wp-env.tests.json`).
 - `wp-env start` can flake on a transient image pull (TLS timeout); one retry is allowed, and exit 0 does not mean "up" - confirm the start output reports success.
-- `pretest:php` starts the test environment and runs `composer install --no-interaction --no-scripts` in its `cli` container. Resolve installation errors before testing; see [Local development](../../../docs/local-development.md#check-a-change) for the tested commands.
+- `pretest:php` starts the test environment unless it is already up with its database ready, and runs `composer install --no-interaction --no-scripts` in its `cli` container when `composer.lock` is newer than `vendor/autoload.php` or `vendor/bin/phpunit` is missing. After editing `.wp-env.tests.json`, restart the running environment with `npm run wp-env -- start --config=.wp-env.tests.json`. Resolve installation errors before testing; see [Local development](../../../docs/local-development.md#check-a-change) for the tested commands.
 
 **Generated-code quirks (write the code right up front; these survive `composer phpcs:fix`):**
 - **Fully-qualify WP global classes** (`\WP_Error`, `\WP_REST_Request`, `\WP_REST_Response`) everywhere they appear - in code AND docblocks - with NO `use` statement for them. Reason: `composer phpcs:fix` force-qualifies `WP_Error` (Slevomat `FullyQualifiedExceptions` treats `*Error` as an exception) and then strips the now-unused imports, including docblock-only ones; PHPStan (scanning `inc/`) then reports `class.notFound`. Writing them fully-qualified avoids the fix -> phpstan round-trip.
@@ -227,7 +227,7 @@ Then report:
 - Never lower assertion strength to make a test pass (`assertTrue(true)`, widened types).
 - Never delete or skip a test the developer would expect to pass.
 - Never leave `markTestIncomplete`, `markTestSkipped`, or `@todo` in committed state.
-- Never run `composer require`, `npm install`, `npm run build`, or any write-side CLI without explicit consent.
+- Never run `composer require`, `npm install`, `npm run build:*`, or any write-side CLI without explicit consent.
 - Never read, write, log, or transmit secret values.
 - Never edit branch protection, repo settings, webhooks, or any GitHub admin surface.
 - Never apply wiring without showing the diff and getting consent.
