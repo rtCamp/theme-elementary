@@ -56,7 +56,7 @@
 		"svgo": "4.1.0",
 		"vite": "8.3.8",
 		"vitest": "5.1.0",
-		"webpack": "5.113.0",
+		"webpack": "5.114.4",
 		"webpack-dev-server": "6.4.1",
 		"webpack-remove-empty-scripts": "1.1.1"
 	},
