@@ -108,7 +108,7 @@
   description: "Documentation"
 - name: "Scope: Tests"
   color: "BFDADC"
-  description: "PHPUnit and Jest suites"
+  description: "PHPUnit and Vitest suites"
 
 # --- This repository: legacy -------------------------------------------------
 # These predate the shared set and are still on issues and PRs; Dependabot

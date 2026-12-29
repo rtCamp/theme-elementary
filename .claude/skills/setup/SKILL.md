@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Bootstrap a WordPress plugin or theme from a natural-language description. Detects project type, applies tooling (EditorConfig, PSR-4, PHPCS, PHPStan, ESLint, Stylelint, PHPUnit, Jest, pa11y), and chains feature scaffolds (blocks, shortcodes, settings pages, etc.) in one session. Asks for clarification whenever intent is ambiguous - never assumes.
+description: Bootstrap a WordPress plugin or theme from a natural-language description. Detects project type, applies tooling (EditorConfig, PSR-4, PHPCS, PHPStan, ESLint, Stylelint, PHPUnit, Vitest, pa11y), and chains feature scaffolds (blocks, shortcodes, settings pages, etc.) in one session. Asks for clarification whenever intent is ambiguous - never assumes.
 ---
 
 # setup
@@ -30,7 +30,7 @@ Read the developer's message carefully. Extract:
 - **Standards**: VIP vs non-VIP vs WordPress.org vs plain WordPress.
 - **Languages needed**: PHP, JS (blocks, scripts), CSS/SCSS.
 - **Features wanted**: block, shortcode, settings page, integrations, etc.
-- **Tests wanted**: PHPUnit (PHP unit/integration), Jest (JS), pa11y (a11y), or none.
+- **Tests wanted**: PHPUnit (PHP unit/integration), Vitest (JS), pa11y (a11y), or none.
 - **Any specific names, namespaces, or requirements** mentioned by the developer.
 
 If the request is vague or any of the above is unclear, **stop and ask before reading the project directory**. Do not try to infer project type from the directory if the developer's message already says it. Do not proceed with gaps.
@@ -44,7 +44,7 @@ Before I start, I need a few details:
 2. Will this be deployed on WordPress VIP? (Determines the PHPCS standard.)
 3. What is the PHP root namespace you want to use? (e.g. rtCamp\\Theme\\AcmeBlog)
 4. What directory holds the PHP source? (e.g. inc/ or src/)
-5. Do you want tests set up? If so: PHPUnit for PHP, Jest for JS, pa11y for a11y - any or all?
+5. Do you want tests set up? If so: PHPUnit for PHP, Vitest for JS, pa11y for a11y - any or all?
 6. You mentioned a block - what should it render? (I need a slug/title.)
 ```
 
@@ -83,7 +83,7 @@ grep -A 8 '"autoload"' composer.json 2>/dev/null
 
 ```bash
 ls .editorconfig phpcs.xml.dist phpstan.neon.dist eslint.config.mjs .stylelintrc.json \
-   phpunit.xml.dist jest.config.js .pa11yci.json 2>/dev/null
+   phpunit.xml.dist {jest,vitest}.config.{js,cjs,mjs,ts,cts,mts,json} .pa11yci.json 2>/dev/null
 ```
 
 **Existing namespace (if PSR-4 missing):**
@@ -111,7 +111,7 @@ Construct the plan in two phases: **project setup** and **feature scaffolds**.
 | JS present | `lint/eslint` | `eslint.config.mjs` exists |
 | CSS or SCSS present | `lint/stylelint` | `.stylelintrc.json` exists |
 | Developer wants PHP tests | `setup/phpunit` | `phpunit.xml.dist` exists |
-| Developer wants JS tests | `setup/jest` | `jest.config.js` exists |
+| Developer wants JS tests | `setup/vitest` | `vitest.config.*` or a Jest config exists |
 | Developer wants a11y tests | `setup/pa11y` | `.pa11yci.json` exists |
 
 #### Phase B: Feature scaffolds
@@ -156,7 +156,7 @@ Skipped (already present): none.
 
 Not in catalogue (manual tasks): none.
 
-Confirm? Or adjust (e.g. "remove phpunit", "use vip phpcs", "add jest")?
+Confirm? Or adjust (e.g. "remove phpunit", "use vip phpcs", "add vitest")?
 ```
 
 Do not start running scaffolds until the developer confirms. If they adjust, update the plan and confirm once more before starting.
@@ -314,7 +314,7 @@ Developers can add `<rule>` entries to `phpcs.xml.dist` to override or extend th
 | Scaffold ID | What it installs | When to apply |
 |---|---|---|
 | `setup/phpunit` | `phpunit.xml.dist`, `tests/bootstrap.php`, PHPUnit + polyfills | PHP plugin or theme with tests |
-| `setup/jest` | `jest.config.js`, `@wordpress/jest-preset-default` | JS blocks or scripts with unit tests |
+| `setup/vitest` | `vitest.config.mjs`, a jsdom setup file, Vitest + jsdom + React Testing Library | JS blocks or scripts with unit tests |
 | `setup/pa11y` | `.pa11yci.json`, `pa11y-ci` | Any project needing WCAG2AA accessibility coverage |
 
 ## Rules: never assume, always ask

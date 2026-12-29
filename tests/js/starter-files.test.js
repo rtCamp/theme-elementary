@@ -1,10 +1,11 @@
 /** Check what a new theme gets from the starter, by both install routes. */
-const { execFileSync } = require('child_process');
-const fs = require('fs');
-const os = require('os');
-const path = require('path');
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 
-const root = path.resolve(__dirname, '../..');
+const root = path.resolve(import.meta.dirname, '../..');
 // First setup removes this test; skip it in case a theme kept it.
 const inStarter = !fs.existsSync(path.join(root, '.wp-scaffold.json'));
 
@@ -100,7 +101,7 @@ const sections = (markdown) =>
 			.map(([heading, body]) => [heading, body.trim()])
 	);
 
-(inStarter ? describe : describe.skip)('a new theme', () => {
+describe.runIf(inStarter)('a new theme', () => {
 	let theme;
 
 	beforeAll(() => {
@@ -164,14 +165,15 @@ const sections = (markdown) =>
 	});
 
 	test('passes the package.json lint', () => {
+		const dir = setUp(clonedFiles());
 		fs.symlinkSync(
 			path.join(root, 'node_modules'),
-			path.join(theme, 'node_modules')
+			path.join(dir, 'node_modules')
 		);
 
 		expect(() =>
 			execFileSync('npm', ['run', 'lint:package-json'], {
-				cwd: theme,
+				cwd: dir,
 				stdio: 'pipe',
 			})
 		).not.toThrow();

@@ -51,7 +51,7 @@ templates/ parts/ patterns/ # block templates, template parts and patterns
 styles/                     # theme.json style variations
 template-parts/             # PHP templates
 src/{blocks,components,css,js}/ # editable sources, built into assets/build/
-tests/{php,js}/             # PHPUnit and Jest tests
+tests/{php,js}/             # PHPUnit and Vitest tests
 bin/                        # setup scripts
 docs/                       # developer guides
 vendor/rtcamp/wp-primitives/ # the framework, installed by Composer (never edit)

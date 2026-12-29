@@ -31,6 +31,11 @@ updates:
       wordpress-packages:
         patterns:
           - "@wordpress/*"
+      # @vitest/coverage-v8 needs the exact vitest version.
+      vitest:
+        patterns:
+          - "vitest"
+          - "@vitest/*"
     ignore:
       # @wordpress/scripts and @wordpress/babel-preset-default are still on Babel 7.
       - dependency-name: "@babel/core"

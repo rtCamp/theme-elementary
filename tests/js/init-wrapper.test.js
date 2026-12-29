@@ -1,15 +1,16 @@
 /** Check the wrapper's observable success, failure, and read-only behavior. */
-const fs = require('fs');
-const path = require('path');
-const { spawnSync } = require('child_process');
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-const wrapper = path.resolve(__dirname, '../../bin/init.js');
+const wrapper = path.resolve(import.meta.dirname, '../../bin/init.js');
 
 describe('init wrapper', () => {
 	let root;
 	let engine;
 	beforeEach(() => {
-		const logs = path.resolve(__dirname, '../logs');
+		const logs = path.resolve(import.meta.dirname, '../logs');
 		fs.mkdirSync(logs, { recursive: true });
 		root = fs.mkdtempSync(path.join(logs, 'wrapper-'));
 		fs.mkdirSync(path.join(root, 'bin'));
