@@ -94,6 +94,7 @@
 			</property>
 		</properties>
 		<exclude-pattern>tests/bootstrap.php</exclude-pattern>
+		<exclude-pattern>/bin/*</exclude-pattern>
 		<!-- Component partials are always require'd inside ComponentLoader::render(), so variables are method-scoped at runtime. -->
 		<exclude-pattern>src/components/*</exclude-pattern>
 	</rule>
@@ -105,6 +106,14 @@
 	<!-- inc/Main.php has wp:example:* markers (stripped by `npm run init`) with no end punctuation. -->
 	<rule ref="Squiz.Commenting.InlineComment.InvalidEndChar">
 		<exclude-pattern>inc/Main.php</exclude-pattern>
+	</rule>
+
+	<!-- bin/ scripts run on the command line, outside WordPress. -->
+	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
+		<exclude-pattern>/bin/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData">
+		<exclude-pattern>/bin/*</exclude-pattern>
 	</rule>
 
 	<!--
@@ -128,6 +137,7 @@
 	<exclude-pattern>*/node_modules/*</exclude-pattern>
 	<exclude-pattern>*/third-party/*</exclude-pattern>
 	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/vendor-prefixed/*</exclude-pattern>
 	<exclude-pattern>assets/js/*.asset.php</exclude-pattern>
 	<exclude-pattern>assets/js/*.chunks.php</exclude-pattern>
 	<exclude-pattern>includes/polyfills/mbstring.php</exclude-pattern>

@@ -13,7 +13,7 @@ declare( strict_types = 1 );
 
 namespace rtCamp\Theme\Elementary\Modules\Settings;
 
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage;
 
 /**
  * Class ThemeOptions

@@ -139,6 +139,7 @@ const BROWSER_SYNC_FILES = [
 	'assets/build/js/modules/**/*.js',
 	'**/*.php',
 	'!vendor/**',
+	'!vendor-prefixed/**',
 	'!assets/build/**/*.php',
 	'**/*.html',
 	'!assets/build/**/*.map',

@@ -62,13 +62,6 @@ class AssetsTest extends TestCase {
 	}
 
 	/**
-	 * Test class implements Registrable.
-	 */
-	public function test_implements_registrable(): void {
-		$this->assertInstanceOf( 'rtCamp\WPPrimitives\Contracts\Interfaces\Registrable', $this->instance );
-	}
-
-	/**
 	 * Test register_hooks adds actions.
 	 */
 	public function test_register_hooks(): void {

@@ -9,8 +9,8 @@ declare( strict_types = 1 );
 
 namespace rtCamp\Theme\Elementary\Core;
 
-use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
-use rtCamp\WPPrimitives\TemplateLoader;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\TemplateLoader;
 
 /**
  * Class Templates

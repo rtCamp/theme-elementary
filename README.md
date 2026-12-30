@@ -74,7 +74,7 @@ theme.json  style.css       # theme config
 bin/                        # init and scaffold scripts
 tests/{js,php}/             # JS & PHP tests
 project-docs/               # README, docs and AI instructions that init gives the new theme
-vendor/rtcamp/wp-primitives/ # framework (Composer-managed; do not modify)
+vendor-prefixed/            # framework, prefixed by Strauss (do not modify)
 ```
 
 Some of these directories hold supplied examples that initialization can remove; see [Included features](docs/features.md).

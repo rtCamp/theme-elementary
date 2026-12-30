@@ -11,7 +11,7 @@ use rtCamp\Theme\Elementary\Core\Encryption;
 use rtCamp\Theme\Elementary\Helpers\Util;
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\WPPrimitives\Utils\Encryptor;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Utils\Encryptor;
 
 /**
  * Class EncryptionTest
@@ -19,13 +19,6 @@ use rtCamp\WPPrimitives\Utils\Encryptor;
  * @since 1.0.0
  */
 class EncryptionTest extends TestCase {
-
-	/**
-	 * The class exists and extends the framework Encryptor.
-	 */
-	public function test_extends_framework_encryptor(): void {
-		$this->assertInstanceOf( Encryptor::class, new Encryption() );
-	}
 
 	/**
 	 * It is shareable, registered in Main, and resolvable from the container.

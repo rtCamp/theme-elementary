@@ -19,6 +19,7 @@ parameters:
 	paths:
 		- functions.php
 		- inc/
+		- bin/
 	excludePaths:
 		analyse:
 			- tests/

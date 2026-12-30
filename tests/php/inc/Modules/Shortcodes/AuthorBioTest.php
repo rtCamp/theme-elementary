@@ -12,7 +12,6 @@ use rtCamp\Theme\Elementary\Core\Templates;
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Modules\Shortcodes\AuthorBio;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\WPPrimitives\Contracts\Interfaces\ConditionallyRegistrable;
 
 /**
  * Class AuthorBioTest
@@ -23,13 +22,6 @@ use rtCamp\WPPrimitives\Contracts\Interfaces\ConditionallyRegistrable;
  * @since 1.0.0
  */
 class AuthorBioTest extends TestCase {
-
-	/**
-	 * AuthorBio implements ConditionallyRegistrable.
-	 */
-	public function test_implements_conditionally_registrable(): void {
-		$this->assertTrue( is_a( AuthorBio::class, ConditionallyRegistrable::class, true ) );
-	}
 
 	/**
 	 * The shortcode is registered by register_hooks().

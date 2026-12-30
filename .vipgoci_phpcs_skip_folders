@@ -1,5 +1,6 @@
 .github
 tests
 vendor
+vendor-prefixed
 node_modules
 

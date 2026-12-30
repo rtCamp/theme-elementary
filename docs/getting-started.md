@@ -48,7 +48,7 @@ If you're on VIP, follow the [VIP local-development guide](https://docs.wpvip.co
 composer install
 ```
 
-Composer's install hook also runs `npm i`, which runs `sync-ai`. Do not repeat npm installation immediately afterwards. If you used Composer's `--no-scripts` option, run `npm install` separately.
+Composer's install hook also runs `npm i`, which runs `sync-ai`. Do not repeat npm installation immediately afterwards. If you used Composer's `--no-scripts` option, run `composer prefix-namespaces` and `npm install` separately.
 
 Resolve installation errors before continuing; see [initialization troubleshooting](initialization.md#troubleshooting).
 

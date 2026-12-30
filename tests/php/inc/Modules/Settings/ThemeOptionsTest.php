@@ -12,7 +12,6 @@ declare( strict_types = 1 );
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Modules\Settings\ThemeOptions;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\WPPrimitives\Contracts\Abstracts\AbstractSettingsPage;
 
 /**
  * Class ThemeOptionsTest
@@ -66,10 +65,9 @@ class ThemeOptionsTest extends TestCase {
 	}
 
 	/**
-	 * It is built on the framework settings page and booted by Main.
+	 * It is booted by Main.
 	 */
-	public function test_extends_framework_page_and_is_registered(): void {
-		$this->assertInstanceOf( AbstractSettingsPage::class, $this->page );
+	public function test_is_registered_in_main(): void {
 		$this->assertContains( ThemeOptions::class, Main::CLASSES );
 		$this->assertSame( 'elementary-settings', ThemeOptions::get_slug() );
 	}

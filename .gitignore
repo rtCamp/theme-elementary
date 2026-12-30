@@ -11,9 +11,11 @@
 # Log files
 *.log
 /tests/logs
+/tests/_output/
 
 # Packages
 /vendor/
+/vendor-prefixed/
 /node_modules/
 
 # Enviroment

@@ -9,8 +9,8 @@ declare( strict_types = 1 );
 
 namespace rtCamp\Theme\Elementary\Core;
 
-use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
-use rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Utils\Logger as FrameworkLogger;
 
 /**
  * Class Logger

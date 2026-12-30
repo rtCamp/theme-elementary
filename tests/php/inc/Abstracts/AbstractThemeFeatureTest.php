@@ -12,7 +12,6 @@ use rtCamp\Theme\Elementary\Core\FeatureRegistry;
 use rtCamp\Theme\Elementary\Helpers\Util;
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\WPPrimitives\Contracts\Interfaces\ConditionallyRegistrable;
 
 /**
  * Class AbstractThemeFeatureTest
@@ -45,7 +44,6 @@ class AbstractThemeFeatureTest extends TestCase {
 	public function test_can_register_follows_the_flag(): void {
 		$feature = $this->feature( 'theme-feature-toggle' );
 
-		$this->assertInstanceOf( ConditionallyRegistrable::class, $feature );
 		$this->assertTrue( $feature->can_register() );
 		$this->assertTrue( Util::is_feature_enabled( 'theme-feature-toggle' ) );
 

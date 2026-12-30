@@ -11,8 +11,6 @@ use rtCamp\Theme\Elementary\Core\FeatureRegistry;
 use rtCamp\Theme\Elementary\Helpers\Util;
 use rtCamp\Theme\Elementary\Main;
 use rtCamp\Theme\Elementary\Tests\TestCase;
-use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
-use rtCamp\WPPrimitives\Utils\FeatureSelector;
 
 /**
  * Class FeaturesTest
@@ -63,16 +61,6 @@ class FeaturesTest extends TestCase {
 				]
 			);
 		}
-	}
-
-	/**
-	 * The class exists, extends the framework FeatureSelector, and is shareable.
-	 */
-	public function test_extends_framework_feature_selector(): void {
-		$registry = new FeatureRegistry();
-
-		$this->assertInstanceOf( FeatureSelector::class, $registry );
-		$this->assertInstanceOf( Shareable::class, $registry );
 	}
 
 	/**

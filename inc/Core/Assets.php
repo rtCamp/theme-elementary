@@ -9,9 +9,9 @@ declare( strict_types = 1 );
 
 namespace rtCamp\Theme\Elementary\Core;
 
-use rtCamp\WPPrimitives\AssetLoader;
-use rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
-use rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\AssetLoader;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Registrable;
+use rtCamp\Theme\Elementary\Vendor\rtCamp\WPPrimitives\Contracts\Interfaces\Shareable;
 
 /**
  * Class Assets

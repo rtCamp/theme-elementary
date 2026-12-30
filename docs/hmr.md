@@ -61,7 +61,7 @@ Without `SCRIPT_DEBUG`, WordPress does not support Fast Refresh.
 BrowserSync watches the following:
 
 - `assets/build/**/*`
-- `**/*.php` (excluding `vendor/`)
+- `**/*.php` (excluding `vendor/` and `vendor-prefixed/`)
 - `**/*.html`
 
 The client script is enqueued by PHP from `{scheme}://{host}:3001/browser-sync/browser-sync-client.js`. The scheme (`http` or `https`) and host are derived automatically from the WordPress site URL using `is_ssl()` and `home_url()`.

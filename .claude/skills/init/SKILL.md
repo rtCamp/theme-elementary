@@ -44,7 +44,7 @@ nvm use
 composer install
 ```
 
-This theme's Composer `post-install-cmd` runs `npm i`; do not immediately repeat `npm install`. If Composer dependencies are already current but npm dependencies are missing or stale, run `npm install` with consent. If Composer was installed with `--no-scripts`, npm installation is still required. Check both dependencies before continuing. If consent is declined, print the missing installation command and stop.
+This theme's Composer `post-install-cmd` runs `npm i`; do not immediately repeat `npm install`. If Composer dependencies are already current but npm dependencies are missing or stale, run `npm install` with consent. If Composer was installed with `--no-scripts`, `composer prefix-namespaces` and npm installation are still required. Check both dependencies before continuing. If consent is declined, print the missing installation command and stop.
 
 ### 3. Preconditions (verify; do not silently fix)
 - `node_modules/@rtcamp/wp-tooling` exists (the engine needs it). If missing, surface the required installation command and stop.
