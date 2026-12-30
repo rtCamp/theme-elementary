@@ -18,10 +18,10 @@
 
 declare( strict_types = 1 );
 
-$label = $args['label'] ?? '';
-$url   = $args['url'] ?? '';
-$class = $args['class'] ?? '';
-$tag   = $args['tag'] ?? ( ! empty( $url ) ? 'a' : 'button' );
+$label    = $args['label'] ?? '';
+$url      = $args['url'] ?? '';
+$class    = $args['class'] ?? '';
+$html_tag = $args['tag'] ?? ( ! empty( $url ) ? 'a' : 'button' );
 
 if ( empty( $label ) ) {
 	return;
@@ -29,7 +29,7 @@ if ( empty( $label ) ) {
 
 $css_class = trim( 'elementary-button ' . $class );
 
-if ( 'a' === $tag && ! empty( $url ) ) {
+if ( 'a' === $html_tag && ! empty( $url ) ) {
 	printf(
 		'<a href="%s" class="%s">%s</a>',
 		esc_url( $url ),
