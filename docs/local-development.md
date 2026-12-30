@@ -102,7 +102,7 @@ npm run build:prod
 
 Verify `assets/build/` contains the CSS, JavaScript, metadata, and any custom blocks needed by the theme. The directory is gitignored: commit source and build configuration, not the build output itself, and make sure your deployment process runs this build (or an equivalent) before the theme goes live. The theme does not define a deployment pipeline.
 
-Install PHP dependencies for delivery with `composer install --no-dev --optimize-autoloader`, and deploy both `vendor/` and `vendor-prefixed/`, where Strauss writes the prefixed wp-primitives. Composer's install hook also runs `npm i`; to skip it, add `--no-scripts` and run `composer prefix-namespaces` afterwards. The first run downloads Strauss from GitHub.
+Install PHP dependencies for delivery with `composer install --no-dev --optimize-autoloader`, and deploy both `vendor/` and `vendor-prefixed/`.
 
 Review visible behavior and checks before feature integration; make a separate feature commit when that checkpoint is useful for your workflow.
 
