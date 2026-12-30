@@ -19,6 +19,8 @@
 	<!-- Show sniff codes in all reports -->
 	<arg value="s"/>
 
+	<arg name="severity" value="1"/>
+
 	<file>.</file>
 
 	<arg name="basepath" value="./" />
@@ -106,30 +108,12 @@
 		<exclude-pattern>inc/Main.php</exclude-pattern>
 	</rule>
 
-	<rule ref="WordPress-VIP-Go">
-		<exclude-pattern>tests/*</exclude-pattern>
-	</rule>
-
-	<!--
-		rtCampWP bundles the VIP sniffs, so the WordPress-VIP-Go exclusion above
-		doesn't reach them. Tests write temp fixtures, and scripts in bin/ run on
-		the command line.
-	-->
+	<!-- bin/ scripts run on the command line, outside WordPress. -->
 	<rule ref="WordPressVIPMinimum.Functions.RestrictedFunctions">
-		<exclude-pattern>tests/*</exclude-pattern>
 		<exclude-pattern>/bin/*</exclude-pattern>
 	</rule>
-
-	<!-- Tests read local fixture files and bin/ runs outside WordPress; the caching advice is about remote URLs in requests. -->
 	<rule ref="WordPressVIPMinimum.Performance.FetchingRemoteData">
-		<exclude-pattern>tests/*</exclude-pattern>
 		<exclude-pattern>/bin/*</exclude-pattern>
-	</rule>
-
-	<rule ref="WordPress.WP.GlobalVariablesOverride.Prohibited">
-		<exclude-pattern>tests/*</exclude-pattern>
-		<!-- Component partials are always require'd inside ComponentLoader::render(), so variables are method-scoped at runtime. -->
-			<exclude-pattern>src/components/*</exclude-pattern>
 	</rule>
 
 	<!--
