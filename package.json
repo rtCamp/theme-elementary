@@ -32,7 +32,7 @@
 		"@testing-library/dom": "10.4.2",
 		"@testing-library/jest-dom": "7.0.1",
 		"@testing-library/react": "16.3.3",
-		"@vitejs/plugin-react": "6.3.0",
+		"@vitejs/plugin-react": "6.4.0",
 		"@vitest/coverage-v8": "5.1.0",
 		"@wordpress/babel-preset-default": "10.1.0",
 		"@wordpress/browserslist-config": "7.4.1",
