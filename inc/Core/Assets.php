@@ -29,6 +29,14 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	public const HANDLE_PREFIX = 'elementary-theme-';
 
 	/**
+	 * Built per-block stylesheet folders, relative to the assets directory.
+	 * Each `<namespace>/<block>/index.css` under it is attached to its block.
+	 *
+	 * @since 2.1.0
+	 */
+	public const BLOCK_STYLES_DIR = 'css/frontend/blocks';
+
+	/**
 	 * Constructor.
 	 */
 	public function __construct() {
@@ -70,6 +78,7 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	 * @since 1.0.0
 	 */
 	public function register_hooks(): void {
+		add_action( 'init', [ $this, 'register_block_styles' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'register_assets' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ] );
 		add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_browser_sync' ] );
@@ -85,7 +94,6 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	 */
 	public function register_assets(): void {
 		$this->register_script( $this->handle( 'core-navigation' ), 'js/frontend/core-navigation' );
-		$this->register_style( $this->handle( 'core-navigation' ), 'css/frontend/core-navigation' );
 		$this->register_style( $this->handle( 'styles' ), 'css/frontend/styles' );
 
 		if ( $this->is_tailwind_enabled() ) {
@@ -94,7 +102,82 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	}
 
 	/**
+	 * Attach each built per-block stylesheet to its block.
+	 *
+	 * Every `src/css/frontend/blocks/<namespace>/<block>/index.scss` builds to
+	 * `assets/build/css/frontend/blocks/<namespace>/<block>/index.css`, which is
+	 * registered as `elementary-theme-<namespace>-<block>` and handed to
+	 * wp_enqueue_block_style(). Core then loads it only on pages that render the
+	 * block (block themes load block assets on demand), loads it in the editor
+	 * canvas, inlines it when small (`path` data), and serves the `-rtl.css`
+	 * sibling on RTL sites. Adding a block stylesheet needs no PHP.
+	 *
+	 * Runs on `init`, so the block does not have to be registered yet: core
+	 * matches on the block name at render time, which covers blocks from
+	 * plugins too.
+	 *
+	 * @since 2.1.0
+	 *
+	 * @action init
+	 */
+	public function register_block_styles(): void {
+		foreach ( $this->get_block_style_files() as $block_name => $filename ) {
+			$handle = $this->handle( str_replace( '/', '-', $block_name ) );
+
+			if ( ! $this->register_style( $handle, $filename ) ) {
+				continue;
+			}
+
+			wp_enqueue_block_style(
+				$block_name,
+				[
+					'handle' => $handle,
+					'path'   => $this->base_dir . $this->assets_dir . '/' . $filename . '.css',
+				]
+			);
+		}
+	}
+
+	/**
+	 * Find the built per-block stylesheets.
+	 *
+	 * Only `<namespace>/<block>/index.css` directly under BLOCK_STYLES_DIR
+	 * counts, where both folder names are valid block name parts (lowercase
+	 * letters, digits and dashes, starting with a letter or digit).
+	 *
+	 * @since 2.1.0
+	 *
+	 * @return array<string, string> Block name => stylesheet path relative to the assets directory, without the extension.
+	 */
+	protected function get_block_style_files(): array {
+		$root  = $this->base_dir . $this->assets_dir . '/' . static::BLOCK_STYLES_DIR;
+		$files = glob( $root . '/*/*/index.css' );
+
+		if ( empty( $files ) ) {
+			return [];
+		}
+
+		$styles = [];
+
+		foreach ( $files as $file ) {
+			$block = basename( dirname( $file ) );
+			$ns    = basename( dirname( $file, 2 ) );
+
+			if ( ! preg_match( '/^[a-z0-9][a-z0-9-]*$/', $ns ) || ! preg_match( '/^[a-z0-9][a-z0-9-]*$/', $block ) ) {
+				continue;
+			}
+
+			$styles[ $ns . '/' . $block ] = static::BLOCK_STYLES_DIR . '/' . $ns . '/' . $block . '/index';
+		}
+
+		return $styles;
+	}
+
+	/**
 	 * Enqueue block specific assets.
+	 *
+	 * Block stylesheets do not belong here: put them in a block style folder
+	 * (see register_block_styles()). This is for other assets, such as scripts.
 	 *
 	 * @param string               $markup Markup of the block.
 	 * @param array<string, mixed> $block  Array with block information.
@@ -108,7 +191,6 @@ class Assets extends AssetLoader implements Registrable, Shareable {
 	public function enqueue_block_specific_assets( string $markup, array $block ): string {
 		if ( ! empty( $block['blockName'] ) && 'core/navigation' === $block['blockName'] ) {
 			wp_enqueue_script( $this->handle( 'core-navigation' ) );
-			wp_enqueue_style( $this->handle( 'core-navigation' ) );
 		}
 
 		return $markup;

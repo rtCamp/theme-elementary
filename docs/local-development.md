@@ -24,6 +24,7 @@ For an existing local WordPress installation, use its normal startup and activat
 | --- | --- |
 | `theme.json`, `templates/`, `parts/`, `patterns/`, `styles/` | WordPress theme configuration and block markup; no asset compilation needed. |
 | `src/css/`, `src/js/` | Compiled under `assets/build/css/` and `assets/build/js/`. |
+| `src/css/frontend/blocks/<namespace>/<block>/index.scss` | `assets/build/css/frontend/blocks/<namespace>/<block>/index.css`, loaded only where that block renders; see [Block stylesheets](asset-building-process.md#block-stylesheets). |
 | `src/js/frontend/modules/` | Interactivity modules under `assets/build/js/modules/`. |
 | `src/components/<name>/<name>.{js,scss}` | `assets/build/js/components/<name>.js` and `assets/build/css/components/<name>.css`; the component PHP stays under `src/components/`. |
 | `src/blocks/` (when added) | Block files under `assets/build/blocks/`. |
