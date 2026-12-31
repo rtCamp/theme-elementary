@@ -33,7 +33,7 @@
 		"@testing-library/jest-dom": "7.0.1",
 		"@testing-library/react": "16.3.3",
 		"@vitejs/plugin-react": "6.3.0",
-		"@vitest/coverage-v8": "5.1.0",
+		"@vitest/coverage-v8": "5.1.2",
 		"@wordpress/babel-preset-default": "10.1.0",
 		"@wordpress/browserslist-config": "7.4.1",
 		"@wordpress/env": "12.3.0",
@@ -55,7 +55,7 @@
 		"rtlcss": "4.4.0",
 		"svgo": "4.1.0",
 		"vite": "8.3.8",
-		"vitest": "5.1.0",
+		"vitest": "5.1.2",
 		"webpack": "5.113.0",
 		"webpack-dev-server": "6.4.1",
 		"webpack-remove-empty-scripts": "1.1.1"
